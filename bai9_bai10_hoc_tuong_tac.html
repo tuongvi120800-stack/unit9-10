@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第九課‧第十課 | 記得準時上班 · 我想辦居留證和工作證</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Zilla+Slab:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2a3a;
+  --paper:#f6f1e4;
+  --paper2:#efe7d3;
+  --seal:#ad3b2f;
+  --seal-dark:#8a2c22;
+  --teal:#3f7a7e;
+  --teal-dark:#2c565a;
+  --gold:#c99a3e;
+  --lav:#9b83ad;
+  --good:#3f7a4f;
+  --bad:#ad3b2f;
+  --card-shadow: 0 6px 18px rgba(28,42,58,0.14);
+  --radius: 10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background: var(--paper);
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(63,122,126,0.06), transparent 40%),
+    radial-gradient(circle at 92% 20%, rgba(173,59,47,0.05), transparent 35%);
+  color:var(--ink);
+  font-family:'Noto Sans TC','Zilla Slab',sans-serif;
+  line-height:1.55;
+  padding-bottom:60px;
+}
+h1,h2,h3,.hanzi-lg{font-family:'Noto Serif TC',serif;}
+.zigzag{
+  height:22px;
+  width:100%;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--ink) 50%) 0 0/16px 22px repeat-x,
+    linear-gradient(45deg, var(--ink) 50%, transparent 50%) 0 0/16px 22px repeat-x;
+  background-color:var(--teal);
+  position:relative;
+}
+.zigzag::after{
+  content:"";
+  position:absolute;top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(90deg, var(--gold) 0 8px, var(--lav) 8px 16px);
+  opacity:.55;
+}
+header.masthead{
+  background:var(--ink);
+  color:var(--paper);
+  padding:28px 20px 22px;
+  text-align:center;
+}
+header.masthead .eyebrow{
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-size:.68rem;
+  color:var(--gold);
+  font-weight:700;
+}
+header.masthead h1{
+  font-size:1.7rem;
+  margin:.35em 0 .15em;
+  font-weight:900;
+}
+header.masthead .sub{
+  color:#cfd9d8;
+  font-size:.92rem;
+}
+.stamp-corner{
+  display:inline-block;
+  margin-top:10px;
+  border:2px solid var(--seal);
+  color:var(--seal);
+  padding:3px 14px;
+  border-radius:999px;
+  transform:rotate(-3deg);
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  background:rgba(173,59,47,0.07);
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px;}
+
+/* lesson tabs */
+.lesson-tabs{
+  display:flex;gap:10px;justify-content:center;margin:22px auto 0;flex-wrap:wrap;
+}
+.lesson-tab{
+  cursor:pointer;
+  background:var(--paper2);
+  border:2px solid var(--ink);
+  color:var(--ink);
+  padding:10px 20px;
+  border-radius:999px;
+  font-weight:700;
+  font-family:'Noto Serif TC',serif;
+  font-size:.95rem;
+  transition:.15s;
+}
+.lesson-tab.active{
+  background:var(--ink);
+  color:var(--paper);
+}
+.lesson-panel{display:none;}
+.lesson-panel.active{display:block;}
+
+/* section subnav */
+.subnav{
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  margin:22px 0 6px;
+  border-bottom:3px solid var(--ink);
+  padding-bottom:14px;
+}
+.subnav button{
+  cursor:pointer;
+  border:none;
+  background:transparent;
+  color:var(--ink);
+  font-family:'Noto Sans TC',sans-serif;
+  font-weight:700;
+  font-size:.85rem;
+  padding:8px 14px;
+  border-radius:6px;
+  position:relative;
+}
+.subnav button .num{
+  color:var(--teal);
+  font-family:'Zilla Slab',serif;
+  margin-right:5px;
+}
+.subnav button.active{
+  background:var(--teal);
+  color:#fff;
+}
+.subnav button.active .num{color:var(--gold);}
+.section-panel{display:none;padding-top:18px;}
+.section-panel.active{display:block;}
+
+.section-title{
+  font-size:1.35rem;
+  margin:6px 0 4px;
+  color:var(--ink);
+}
+.section-title .cn{color:var(--seal);}
+.section-desc{color:#5a5347;font-size:.9rem;margin-bottom:18px;}
+
+/* vocab flashcards */
+.vocab-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:14px;
+  margin-bottom:26px;
+}
+.flashcard{
+  perspective:1000px;
+  height:170px;
+  cursor:pointer;
+}
+.flashcard-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform .5s;
+  transform-style:preserve-3d;
+}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.flashcard-face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--card-shadow);
+  display:flex;flex-direction:column;
+  justify-content:center;
+  border:1.5px solid var(--ink);
+}
+.flashcard-front{
+  background:var(--paper2);
+  text-align:center;
+}
+.flashcard-front .hz{font-size:2rem;font-weight:700;}
+.flashcard-front .py{color:var(--teal-dark);font-weight:600;margin-top:4px;}
+.flashcard-front .tap{font-size:.68rem;color:#8a8272;margin-top:10px;letter-spacing:.08em;}
+.flashcard-back{
+  background:var(--teal-dark);
+  color:#fff;
+  transform:rotateY(180deg);
+  font-size:.82rem;
+}
+.flashcard-back .vi{font-weight:700;margin-bottom:2px;}
+.flashcard-back .id{font-style:italic;color:#cfe3e2;margin-bottom:8px;font-size:.78rem;}
+.flashcard-back .ex{border-top:1px solid rgba(255,255,255,.25);padding-top:6px;font-size:.76rem;}
+.flashcard-back .ex .cn{color:var(--gold);}
+
+/* exercise blocks */
+.exercise{
+  background:#fff;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:16px 16px 14px;
+  margin-bottom:14px;
+  box-shadow:var(--card-shadow);
+  position:relative;
+}
+.exercise .badge{
+  position:absolute;top:-11px;left:14px;
+  background:var(--ink);color:var(--gold);
+  font-size:.65rem;font-weight:700;letter-spacing:.08em;
+  padding:2px 9px;border-radius:999px;
+}
+.exercise .qn{
+  font-size:.68rem;color:#9a9384;font-weight:700;margin-bottom:4px;letter-spacing:.05em;
+}
+.exercise .prompt{font-size:1rem;margin-bottom:2px;}
+.exercise .prompt .cn{font-weight:600;}
+.exercise .prompt-py{font-size:.78rem;color:var(--teal-dark);font-style:italic;margin-bottom:10px;}
+.mcq-opt .opt-py{display:block;font-size:.72rem;color:var(--teal-dark);font-style:italic;margin-top:2px;}
+.exercise input[type=text]{
+  width:100%;max-width:420px;
+  padding:8px 10px;
+  border:1.5px solid #c9c0aa;
+  border-radius:6px;
+  font-size:.95rem;
+  font-family:'Noto Sans TC',sans-serif;
+}
+.exercise .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;}
+.btn{
+  cursor:pointer;
+  border:none;
+  background:var(--teal);
+  color:#fff;
+  padding:7px 16px;
+  border-radius:6px;
+  font-weight:700;
+  font-size:.85rem;
+}
+.btn.secondary{background:transparent;color:var(--teal-dark);border:1.5px solid var(--teal);}
+.btn.seal{background:var(--seal);}
+.feedback{margin-top:8px;font-size:.88rem;font-weight:600;padding:6px 10px;border-radius:6px;display:none;}
+.feedback.ok{display:block;background:rgba(63,122,79,.12);color:var(--good);}
+.feedback.no{display:block;background:rgba(173,59,47,.1);color:var(--bad);}
+.feedback .answer{color:var(--ink);font-weight:400;}
+.mcq-opts{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.mcq-opt{
+  text-align:left;
+  border:1.5px solid #c9c0aa;
+  background:#fbf8f0;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:.92rem;
+}
+.mcq-opt:hover{border-color:var(--teal);}
+.mcq-opt.correct{border-color:var(--good);background:rgba(63,122,79,.13);}
+.mcq-opt.wrong{border-color:var(--bad);background:rgba(173,59,47,.1);}
+.stamp{
+  display:inline-block;
+  border:2px solid var(--seal);
+  color:var(--seal);
+  border-radius:50%;
+  width:34px;height:34px;
+  text-align:center;line-height:30px;
+  font-weight:900;
+  transform:rotate(-10deg);
+  margin-left:8px;
+}
+
+/* grammar cards */
+.gram-card{
+  background:#fff;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  margin-bottom:18px;
+  overflow:hidden;
+  box-shadow:var(--card-shadow);
+}
+.gram-head{
+  background:var(--ink);color:var(--paper);
+  padding:10px 16px;
+  font-family:'Noto Serif TC',serif;
+  font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.gram-head .article{color:var(--gold);font-size:.72rem;letter-spacing:.1em;}
+.gram-struct{
+  background:var(--paper2);
+  text-align:center;
+  padding:10px;
+  font-family:'Zilla Slab',serif;
+  font-size:1.05rem;
+  border-bottom:1px dashed #b9ae90;
+}
+.gram-body{padding:14px 16px;}
+.gram-expl{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px;}
+.gram-expl .lang-block{
+  background:#faf6ea;
+  border-left:4px solid var(--teal);
+  padding:8px 12px;
+  font-size:.88rem;
+  border-radius:0 6px 6px 0;
+}
+.gram-expl .lang-block b{color:var(--teal-dark);}
+.gram-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:8px;}
+.gram-ex-item{background:#fbf8f0;border:1px solid #d8cfb5;border-radius:8px;padding:8px 10px;font-size:.85rem;}
+.gram-ex-item .cn{font-weight:700;}
+.gram-ex-item .py{color:var(--teal-dark);font-size:.78rem;}
+.gram-ex-item .tr{color:#5a5347;font-size:.78rem;margin-top:2px;}
+
+/* dialogue */
+.dialogue-controls{margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;}
+.dline{
+  display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;
+}
+.speaker-badge{
+  flex:0 0 auto;
+  width:64px;height:64px;
+  border-radius:50%;
+  background:var(--teal);
+  color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif TC',serif;font-weight:700;font-size:.85rem;
+  text-align:center;
+  border:2px solid var(--ink);
+}
+.dline.role-2 .speaker-badge{background:var(--seal);}
+.dbubble{
+  flex:1;
+  background:#fff;
+  border:1.5px solid var(--ink);
+  border-radius:12px;
+  padding:12px 14px;
+  box-shadow:var(--card-shadow);
+}
+.dbubble .cn{font-size:1.08rem;font-weight:600;}
+.dbubble .py{color:var(--teal-dark);font-size:.85rem;margin-top:2px;}
+.dbubble .tr-vi{margin-top:6px;font-size:.85rem;color:#3a3428;}
+.dbubble .tr-vi::before{content:"🇻🇳 ";}
+.dbubble .tr-id{margin-top:2px;font-size:.85rem;color:#3a3428;font-style:italic;}
+.dbubble .tr-id::before{content:"🇮🇩 ";}
+.playbtn{
+  border:none;background:var(--gold);color:var(--ink);
+  width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:700;
+  margin-left:8px;
+}
+
+/* culture */
+.culture-box{
+  background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--card-shadow);margin-bottom:16px;
+}
+.culture-icon{
+  width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:10px;
+}
+.culture-box h3{margin:0 0 10px;}
+.culture-box .lang-block{margin-bottom:10px;}
+.video-links{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.video-links a{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;color:var(--ink);
+  border:1.5px solid #c9c0aa;border-radius:8px;padding:9px 12px;
+  font-size:.88rem;background:#fbf8f0;
+}
+.video-links a:hover{border-color:var(--seal);}
+.video-links a .ico{font-size:1.1rem;}
+
+.score-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--ink);color:var(--paper);
+  border-radius:999px;padding:8px 18px;margin:14px 0 20px;
+  font-size:.85rem;font-weight:700;
+}
+.score-bar .pts{color:var(--gold);}
+
+footer{
+  text-align:center;color:#8a8272;font-size:.78rem;margin-top:40px;padding:0 20px;
+}
+@media (max-width:600px){
+  header.masthead h1{font-size:1.3rem;}
+  .flashcard{height:150px;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="eyebrow">僑生華語教材 · TOCFL A1–B1 · Học liệu tương tác</div>
+  <h1>第九課 記得準時上班 ・ 第十課 我想辦居留證和工作證</h1>
+  <div class="sub">Bài học tương tác Việt – Indonesia · Pembelajaran interaktif Vietnam – Indonesia</div>
+  <div class="stamp-corner">薔薇老師 · 教學設計</div>
+</header>
+<div class="zigzag"></div>
+
+<div class="wrap">
+  <div class="lesson-tabs">
+    <div class="lesson-tab active" data-lesson="l9">第九課 · Bài 9</div>
+    <div class="lesson-tab" data-lesson="l10">第十課 · Bài 10</div>
+  </div>
+
+  <!-- ================= LESSON 9 ================= -->
+  <div class="lesson-panel active" id="l9">
+    <div class="subnav" id="subnav-l9"></div>
+    <div id="sections-l9"></div>
+  </div>
+
+  <!-- ================= LESSON 10 ================= -->
+  <div class="lesson-panel" id="l10">
+    <div class="subnav" id="subnav-l10"></div>
+    <div id="sections-l10"></div>
+  </div>
+</div>
+
+<footer>
+  Thiết kế học liệu tương tác dựa trên nội dung Bài 9 「記得準時上班」và Bài 10「我想辦居留證和工作證」— 僑生華語教材.<br>
+  Giọng đọc sử dụng công nghệ Text-to-Speech của trình duyệt (Web Speech API) — chất lượng giọng đọc tùy thiết bị.
+</footer>
+
+<script>
+/* =========================================================
+   DATA — LESSON 9
+   ========================================================= */
+const vocab9 = [
+ {h:'打卡',p:'dǎkǎ',vi:'chấm công (bằng thẻ/máy)',id:'absen (dengan kartu)',ex:'打卡一定要自己打。',exvi:'Việc chấm công nhất định phải tự mình làm.',exid:'Absen harus dilakukan sendiri.'},
+ {h:'遲到',p:'chídào',vi:'đi trễ, đến muộn',id:'terlambat',ex:'不可以遲到，也不可以早退。',exvi:'Không được đi trễ, cũng không được về sớm.',exid:'Tidak boleh terlambat, juga tidak boleh pulang lebih awal.'},
+ {h:'早退',p:'zǎotuì',vi:'về sớm (trước giờ quy định)',id:'pulang lebih awal',ex:'不可以遲到，也不可以早退。',exvi:'Không được đi trễ, cũng không được về sớm.',exid:'Tidak boleh terlambat, juga tidak boleh pulang lebih awal.'},
+ {h:'警告',p:'jǐnggào',vi:'cảnh cáo',id:'peringatan',ex:'如果被發現幫忙打卡，會被記警告。',exvi:'Nếu bị phát hiện chấm công hộ người khác, sẽ bị ghi cảnh cáo.',exid:'Jika ketahuan membantu absen orang lain, akan dicatat peringatan.'},
+ {h:'規定',p:'guīdìng',vi:'quy định',id:'peraturan',ex:'準時是公司的規定。',exvi:'Đúng giờ là quy định của công ty.',exid:'Tepat waktu adalah peraturan perusahaan.'},
+ {h:'精神',p:'jīngshén',vi:'tinh thần, sức lực',id:'semangat, energi',ex:'如果沒吃早餐，會沒精神上班。',exvi:'Nếu không ăn sáng, sẽ không có tinh thần đi làm.',exid:'Jika tidak sarapan, akan tidak bersemangat bekerja.'},
+ {h:'早餐',p:'zǎocān',vi:'bữa sáng',id:'sarapan',ex:'如果沒吃早餐，會沒精神上班。',exvi:'Nếu không ăn sáng, sẽ không có tinh thần đi làm.',exid:'Jika tidak sarapan, akan tidak bersemangat bekerja.'},
+ {h:'請假',p:'qǐngjià',vi:'xin nghỉ phép',id:'mengajukan cuti',ex:'不能來上班時，要先跟主管請假。',exvi:'Khi không thể đi làm, phải xin phép quản lý trước.',exid:'Saat tidak bisa masuk kerja, harus izin dulu ke atasan.'},
+ {h:'發問',p:'fāwèn',vi:'đặt câu hỏi, hỏi',id:'bertanya',ex:'聽不懂要馬上發問。',exvi:'Nghe không hiểu thì phải hỏi ngay.',exid:'Jika tidak mengerti, harus segera bertanya.'},
+ {h:'丟臉',p:'diūliǎn',vi:'mất mặt, xấu hổ',id:'malu, kehilangan muka',ex:'問問題不是丟臉的事。',exvi:'Hỏi câu hỏi không phải là chuyện mất mặt.',exid:'Bertanya bukanlah hal yang memalukan.'},
+ {h:'表現',p:'biǎoxiàn',vi:'biểu hiện, thể hiện',id:'penampilan, kinerja',ex:'她的工作表現很好。',exvi:'Biểu hiện công việc của cô ấy rất tốt.',exid:'Kinerja kerjanya sangat baik.'},
+ {h:'大功',p:'dàgōng',vi:'công lớn (hình thức khen thưởng)',id:'penghargaan besar',ex:'如果表現好，可以記大功。',exvi:'Nếu biểu hiện tốt, có thể được ghi công lớn.',exid:'Jika berkinerja baik, bisa mendapat penghargaan besar.'},
+ {h:'退廠',p:'tuìchǎng',vi:'bị đuổi khỏi nơi thực tập',id:'dikeluarkan dari tempat magang',ex:'違規嚴重的話會被退廠。',exvi:'Nếu vi phạm nghiêm trọng sẽ bị đuổi khỏi nơi thực tập.',exid:'Jika pelanggaran serius, akan dikeluarkan dari tempat magang.'},
+ {h:'主管',p:'zhǔguǎn',vi:'quản lý, cấp trên',id:'atasan, supervisor',ex:'有問題要問主管。',exvi:'Có vấn đề gì thì phải hỏi quản lý.',exid:'Jika ada masalah, harus bertanya ke atasan.'},
+ {h:'一定',p:'yīdìng',vi:'nhất định, chắc chắn',id:'pasti, harus',ex:'打卡一定要自己打。',exvi:'Chấm công nhất định phải tự mình làm.',exid:'Absen harus dilakukan sendiri.'},
+ {h:'嚴重',p:'yánzhòng',vi:'nghiêm trọng',id:'serius',ex:'違規嚴重的話會被退廠。',exvi:'Nếu vi phạm nghiêm trọng sẽ bị đuổi khỏi nơi thực tập.',exid:'Jika pelanggaran serius, akan dikeluarkan dari tempat magang.'},
+ {h:'舉手',p:'jǔshǒu',vi:'giơ tay',id:'mengangkat tangan',ex:'有問題要馬上舉手發問。',exvi:'Có vấn đề thì phải giơ tay hỏi ngay.',exid:'Jika ada masalah, harus segera mengangkat tangan dan bertanya.'}
+];
+
+const vocabEx9 = [
+ {
+  "level": "A1",
+  "q": "每天上班不能____。（提示：晚到公司）",
+  "a": [
+   "遲到"
+  ],
+  "py": "Měi tiān shàng bān bù néng ____。（tí shì： wǎn dào gōng sī）",
+  "apy": [
+   "Chí dào"
+  ]
+ },
+ {
+  "level": "A1",
+  "q": "比較早離開公司叫做____。",
+  "a": [
+   "早退"
+  ],
+  "py": "Bǐ jiào zǎo lí kāi gōng sī jiào zuò ____。",
+  "apy": [
+   "Zǎo tuì"
+  ]
+ },
+ {
+  "level": "A2",
+  "q": "上班第一件事是先____，證明你來了。",
+  "a": [
+   "打卡"
+  ],
+  "py": "Shàng bān dì yī jiàn shì shì xiān ____， zhèng míng nǐ lái le。",
+  "apy": [
+   "Dǎ kǎ"
+  ]
+ },
+ {
+  "level": "A2",
+  "q": "公司有____，員工都要遵守。",
+  "a": [
+   "規定"
+  ],
+  "py": "Gōng sī yǒu ____， yuán gōng dōu yào zūn shǒu。",
+  "apy": [
+   "Guī dìng"
+  ]
+ },
+ {
+  "level": "B1",
+  "q": "如果沒吃____，上班會沒____。",
+  "a": [
+   "早餐",
+   "精神"
+  ],
+  "multi": true,
+  "py": "Rú guǒ méi chī ____， shàng bān huì méi ____。",
+  "apy": [
+   "Zǎo cān",
+   "Jīng shén"
+  ]
+ },
+ {
+  "level": "B1",
+  "q": "因為家裡有事，所以要先跟主管____。",
+  "a": [
+   "請假"
+  ],
+  "py": "Yīn wèi jiā lǐ yǒu shì， suǒ yǐ yào xiān gēn zhǔ guǎn ____。",
+  "apy": [
+   "Qǐng jiǎ"
+  ]
+ },
+ {
+  "level": "B1",
+  "q": "上課聽不懂，要馬上舉手____，不用覺得____。",
+  "a": [
+   "發問",
+   "丟臉"
+  ],
+  "multi": true,
+  "py": "Shàng kè tīng bù dǒng， yào mǎ shàng jǔ shǒu ____， bù yòng jué de ____。",
+  "apy": [
+   "Fā wèn",
+   "Diū liǎn"
+  ]
+ },
+ {
+  "level": "B2",
+  "q": "她工作____很好，這個月可能會被記____。",
+  "a": [
+   "表現",
+   "大功"
+  ],
+  "multi": true,
+  "py": "Tā gōng zuò ____ hěn hǎo， zhè gè yuè kě néng huì bèi jì ____。",
+  "apy": [
+   "Biǎo xiàn",
+   "Dà gōng"
+  ]
+ },
+ {
+  "level": "C1",
+  "q": "如果違規的情況很____，可能會被____。",
+  "a": [
+   "嚴重",
+   "退廠"
+  ],
+  "multi": true,
+  "py": "Rú guǒ wéi guī de qíng kuàng hěn ____， kě néng huì bèi ____。",
+  "apy": [
+   "Yán zhòng",
+   "Tuì chǎng"
+  ]
+ },
+ {
+  "level": "C2",
+  "q": "請用「打卡」、「警告」、「主管」三個詞語寫一句話，說明公司的規定。（開放式作答）",
+  "a": [],
+  "open": true,
+  "sample": "如果員工請別人幫忙打卡，被主管發現，會被記警告。",
+  "py": "Qǐng yòng 「dǎ kǎ」、「jǐng gào」、「zhǔ guǎn」 sān gè cí yǔ xiě yī jù huà， shuō míng gōng sī de guī dìng。（kāi fàng shì zuò dá）",
+  "apy": [],
+  "samplePy": "Rú guǒ yuán gōng qǐng bié rén bāng máng dǎ kǎ， bèi zhǔ guǎn fā xiàn， huì bèi jì jǐng gào。"
+ }
+];
+
+const grammar9 = [
+ {art:'語法一',title:'如果 (＿＿) 。',struct:'如果 + [條件] + 會 + [結果]',
+  vi:'<b>Cấu trúc:</b> Nếu [điều kiện] xảy ra thì [kết quả] sẽ xảy ra. Dùng để nói về một tình huống giả định và hậu quả của nó.',
+  id:'<b>Struktur:</b> Jika [kondisi] terjadi, maka [hasil] akan terjadi. Digunakan untuk menyatakan situasi andaian dan akibatnya.',
+  examples:[
+    {cn:'如果被發現幫忙打卡，會被記警告。',py:'Rúguǒ bèi fāxiàn bāngmáng dǎkǎ, huì bèi jì jǐnggào.',tr:'Nếu bị phát hiện chấm công hộ, sẽ bị ghi cảnh cáo.'},
+    {cn:'如果沒吃早餐，會沒精神上班。',py:'Rúguǒ méi chī zǎocān, huì méi jīngshén shàngbān.',tr:'Nếu không ăn sáng, sẽ không có tinh thần đi làm.'}
+  ]},
+ {art:'語法二',title:'不可以 (V)。',struct:'不可以 + V₁ + 也不可以 + V₂',
+  vi:'<b>Cấu trúc:</b> Không được [V1], cũng không được [V2]. Dùng để liệt kê hai điều bị cấm.',
+  id:'<b>Struktur:</b> Tidak boleh [V1], juga tidak boleh [V2]. Digunakan untuk menyebutkan dua hal yang dilarang.',
+  examples:[
+    {cn:'不可以遲到，也不可以早退。',py:'Bù kěyǐ chídào, yě bù kěyǐ zǎotuì.',tr:'Không được đi trễ, cũng không được về sớm.'},
+    {cn:'上班時不可以玩手機，也不可以聊天。',py:'Shàngbān shí bù kěyǐ wán shǒujī, yě bù kěyǐ liáotiān.',tr:'Khi làm việc không được chơi điện thoại, cũng không được nói chuyện phiếm.'}
+  ]},
+ {art:'語法三',title:'一定要 (V) 。',struct:'一定要 + V',
+  vi:'<b>Cấu trúc:</b> [Chủ ngữ] nhất định / bắt buộc phải [V]. Nhấn mạnh điều bắt buộc phải làm.',
+  id:'<b>Struktur:</b> [Subjek] pasti/harus [V]. Menegaskan sesuatu yang wajib dilakukan.',
+  examples:[
+    {cn:'打卡一定要自己打。',py:'Dǎkǎ yīdìng yào zìjǐ dǎ.',tr:'Chấm công nhất định phải tự mình làm.'},
+    {cn:'有問題一定要馬上發問。',py:'Yǒu wèntí yīdìng yào mǎshàng fāwèn.',tr:'Có vấn đề gì nhất định phải hỏi ngay.'}
+  ]}
+];
+
+const grammarEx9 = [
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "請用「如果...，會...」完成句子。條件：遲到 → 結果：被記警告",
+  "a": [
+   "如果遲到，會被記警告"
+  ],
+  "py": "Qǐng yòng 「rú guǒ...， huì...」 wán chéng jù zi。 tiáo jiàn： chí dào → jié guǒ： bèi jì jǐng gào",
+  "apy": [
+   "Rú guǒ chí dào， huì bèi jì jǐng gào"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "請用「如果...，會...」完成句子。條件：沒吃早餐 → 結果：沒精神上班",
+  "a": [
+   "如果沒吃早餐，會沒精神上班"
+  ],
+  "py": "Qǐng yòng 「rú guǒ...， huì...」 wán chéng jù zi。 tiáo jiàn： méi chī zǎo cān → jié guǒ： méi jīng shén shàng bān",
+  "apy": [
+   "Rú guǒ méi chī zǎo cān， huì méi jīng shén shàng bān"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "請用「不可以...，也不可以...」寫出上班規定。（遲到 / 早退）",
+  "a": [
+   "不可以遲到，也不可以早退"
+  ],
+  "py": "Qǐng yòng 「bù kě yǐ...， yě bù kě yǐ...」 xiě chū shàng bān guī dìng。（chí dào / zǎo tuì）",
+  "apy": [
+   "Bù kě yǐ chí dào， yě bù kě yǐ zǎo tuì"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "請用「不可以...，也不可以...」寫出上班規定。（玩手機 / 聊天）",
+  "a": [
+   "不可以玩手機，也不可以聊天",
+   "上班時不可以玩手機，也不可以聊天"
+  ],
+  "py": "Qǐng yòng 「bù kě yǐ...， yě bù kě yǐ...」 xiě chū shàng bān guī dìng。（wán shǒu jī / liáo tiān）",
+  "apy": [
+   "Bù kě yǐ wán shǒu jī， yě bù kě yǐ liáo tiān",
+   "Shàng bān shí bù kě yǐ wán shǒu jī， yě bù kě yǐ liáo tiān"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "請用「一定要」造句。（打卡 / 自己）",
+  "a": [
+   "打卡一定要自己打"
+  ],
+  "py": "Qǐng yòng 「yī dìng yào」 zào jù。（dǎ kǎ / zì jǐ）",
+  "apy": [
+   "Dǎ kǎ yī dìng yào zì jǐ dǎ"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "請用「一定要」造句。（有問題 / 馬上發問）",
+  "a": [
+   "有問題一定要馬上發問"
+  ],
+  "py": "Qǐng yòng 「yī dìng yào」 zào jù。（yǒu wèn tí / mǎ shàng fā wèn）",
+  "apy": [
+   "Yǒu wèn tí yī dìng yào mǎ shàng fā wèn"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "主管問你：「上班可以遲到嗎？」請用「不可以...，也不可以...」回答。",
+  "a": [
+   "不可以遲到，也不可以早退"
+  ],
+  "py": "Zhǔ guǎn wèn nǐ：「shàng bān kě yǐ chí dào ma？」 qǐng yòng 「bù kě yǐ...， yě bù kě yǐ...」 huí dá。",
+  "apy": [
+   "Bù kě yǐ chí dào， yě bù kě yǐ zǎo tuì"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "如果你在公司表現很好，可能會發生什麼事？請用「如果...，會...」回答。",
+  "a": [
+   "如果表現很好，會記大功",
+   "如果表現好，會記大功"
+  ],
+  "py": "Rú guǒ nǐ zài gōng sī biǎo xiàn hěn hǎo， kě néng huì fā shēng shén me shì？ qǐng yòng 「rú guǒ...， huì...」 huí dá。",
+  "apy": [
+   "Rú guǒ biǎo xiàn hěn hǎo， huì jì dà gōng",
+   "Rú guǒ biǎo xiàn hǎo， huì jì dà gōng"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "mcq",
+  "q": "如果三個月沒有請假，可以得到什麼？",
+  "options": [
+   "獎金",
+   "假期",
+   "大功",
+   "新工作"
+  ],
+  "ans": 2,
+  "py": "Rú guǒ sān gè yuè méi yǒu qǐng jiǎ， kě yǐ dé dào shén me？",
+  "pyOptions": [
+   "Jiǎng jīn",
+   "Jiǎ qī",
+   "Dà gōng",
+   "Xīn gōng zuò"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "mcq",
+  "q": "上班的時候，哪一件事是不可以的？",
+  "options": [
+   "舉手發問",
+   "準時上班",
+   "玩手機聊天",
+   "認真工作"
+  ],
+  "ans": 2,
+  "py": "Shàng bān de shí hòu， nǎ yī jiàn shì shì bù kě yǐ de？",
+  "pyOptions": [
+   "Jǔ shǒu fā wèn",
+   "Zhǔn shí shàng bān",
+   "Wán shǒu jī liáo tiān",
+   "Rèn zhēn gōng zuò"
+  ]
+ }
+];
+
+const dialogue9 = [
+ {sp:'主管',cn:'公司上班有什麼規定嗎？',py:'Gōngsī shàngbān yǒu shénme guīdìng ma?',vi:'Công ty đi làm có quy định gì không?',id:'Apakah ada peraturan untuk bekerja di perusahaan?',role:1,who:'新人'},
+ {sp:'主管',cn:'每天要準時上班，不可以遲到，也不可以早退。',py:'Měitiān yào zhǔnshí shàngbān, bù kěyǐ chídào, yě bù kěyǐ zǎotuì.',vi:'Mỗi ngày phải đi làm đúng giờ, không được đi trễ, cũng không được về sớm.',id:'Setiap hari harus masuk kerja tepat waktu, tidak boleh terlambat, juga tidak boleh pulang lebih awal.',role:2},
+ {sp:'新人',cn:'如果遲到，會怎麼樣？',py:'Rúguǒ chídào, huì zěnmeyàng?',vi:'Nếu đi trễ thì sẽ thế nào?',id:'Jika terlambat, apa yang akan terjadi?',role:1},
+ {sp:'主管',cn:'如果遲到，會被記警告；情況嚴重的話，甚至會被退廠。',py:'Rúguǒ chídào, huì bèi jì jǐnggào; qíngkuàng yánzhòng dehuà, shènzhì huì bèi tuìchǎng.',vi:'Nếu đi trễ sẽ bị ghi cảnh cáo; nếu nghiêm trọng thì thậm chí bị đuổi khỏi nơi thực tập.',id:'Jika terlambat akan dicatat peringatan; jika serius, bahkan bisa dikeluarkan dari tempat magang.',role:2},
+ {sp:'新人',cn:'打卡可以請同事幫忙嗎？',py:'Dǎkǎ kěyǐ qǐng tóngshì bāngmáng ma?',vi:'Chấm công có thể nhờ đồng nghiệp giúp không?',id:'Bolehkah minta bantuan rekan kerja untuk absen?',role:1},
+ {sp:'主管',cn:'不可以，打卡一定要自己打。如果被發現幫忙打卡，會被記警告。',py:'Bù kěyǐ, dǎkǎ yīdìng yào zìjǐ dǎ. Rúguǒ bèi fāxiàn bāngmáng dǎkǎ, huì bèi jì jǐnggào.',vi:'Không được, chấm công nhất định phải tự mình làm. Nếu bị phát hiện chấm công hộ, sẽ bị ghi cảnh cáo.',id:'Tidak boleh, absen harus dilakukan sendiri. Jika ketahuan membantu absen orang lain, akan dicatat peringatan.',role:2},
+ {sp:'新人',cn:'早上常常沒吃早餐，怎麼辦？',py:'Zǎoshang chángcháng méi chī zǎocān, zěnme bàn?',vi:'Buổi sáng thường không ăn sáng thì phải làm sao?',id:'Kalau pagi sering tidak sarapan, bagaimana?',role:1},
+ {sp:'主管',cn:'如果沒吃早餐，會沒精神上班，記得在家吃一點東西再出門。',py:'Rúguǒ méi chī zǎocān, huì méi jīngshén shàngbān, jìde zài jiā chī yìdiǎn dōngxi zài chūmén.',vi:'Nếu không ăn sáng sẽ không có tinh thần đi làm, nhớ ăn chút gì ở nhà rồi mới ra ngoài.',id:'Jika tidak sarapan akan tidak bersemangat bekerja, ingat makan sedikit di rumah dulu sebelum keluar.',role:2},
+ {sp:'新人',cn:'上班的時候可以玩手機嗎？',py:'Shàngbān de shíhòu kěyǐ wán shǒujī ma?',vi:'Trong lúc làm việc có được chơi điện thoại không?',id:'Saat bekerja bolehkah main HP?',role:1},
+ {sp:'主管',cn:'上班時不可以玩手機，也不可以聊天，要專心工作。',py:'Shàngbān shí bù kěyǐ wán shǒujī, yě bù kěyǐ liáotiān, yào zhuānxīn gōngzuò.',vi:'Khi làm việc không được chơi điện thoại, cũng không được nói chuyện phiếm, phải tập trung làm việc.',id:'Saat bekerja tidak boleh main HP, juga tidak boleh mengobrol, harus fokus bekerja.',role:2},
+ {sp:'新人',cn:'有問題不懂，可以問嗎？',py:'Yǒu wèntí bù dǒng, kěyǐ wèn ma?',vi:'Có vấn đề không hiểu thì có được hỏi không?',id:'Kalau ada yang tidak dimengerti, bolehkah bertanya?',role:1},
+ {sp:'主管',cn:'當然可以，聽不懂要馬上舉手發問，問問題不是丟臉的事。',py:'Dāngrán kěyǐ, tīng bù dǒng yào mǎshàng jǔshǒu fāwèn, wèn wèntí bú shì diūliǎn de shì.',vi:'Đương nhiên được, nghe không hiểu phải giơ tay hỏi ngay, hỏi câu hỏi không phải là chuyện mất mặt.',id:'Tentu boleh, jika tidak mengerti harus segera mengangkat tangan dan bertanya, bertanya bukanlah hal yang memalukan.',role:2},
+ {sp:'新人',cn:'那不能來上班的時候呢？',py:'Nà bù néng lái shàngbān de shíhòu ne?',vi:'Vậy khi không thể đi làm thì sao?',id:'Lalu bagaimana kalau tidak bisa masuk kerja?',role:1},
+ {sp:'主管',cn:'不能來上班時，要先跟主管請假。',py:'Bù néng lái shàngbān shí, yào xiān gēn zhǔguǎn qǐngjià.',vi:'Khi không thể đi làm, phải xin phép quản lý trước.',id:'Saat tidak bisa masuk kerja, harus izin dulu ke atasan.',role:2},
+ {sp:'新人',cn:'如果我表現很好呢？',py:'Rúguǒ wǒ biǎoxiàn hěn hǎo ne?',vi:'Nếu tôi biểu hiện tốt thì sao?',id:'Kalau kinerja saya bagus, bagaimana?',role:1},
+ {sp:'主管',cn:'如果表現很好，會記大功，這對你以後找工作也有幫助。',py:'Rúguǒ biǎoxiàn hěn hǎo, huì jì dàgōng, zhè duì nǐ yǐhòu zhǎo gōngzuò yě yǒu bāngzhù.',vi:'Nếu biểu hiện tốt, sẽ được ghi công lớn, điều này cũng có ích cho việc tìm việc sau này của em.',id:'Jika kinerja bagus, akan dicatat penghargaan besar, ini juga bermanfaat untuk mencari kerja nanti.',role:2}
+];
+
+const readingQ9 = [
+ {
+  "level": "A1",
+  "type": "mcq",
+  "q": "上班可以遲到嗎？",
+  "options": [
+   "可以",
+   "不可以"
+  ],
+  "ans": 1,
+  "py": "Shàng bān kě yǐ chí dào ma？",
+  "pyOptions": [
+   "Kě yǐ",
+   "Bù kě yǐ"
+  ]
+ },
+ {
+  "level": "A1",
+  "type": "mcq",
+  "q": "打卡可以請同事幫忙嗎？",
+  "options": [
+   "可以",
+   "不可以，一定要自己打"
+  ],
+  "ans": 1,
+  "py": "Dǎ kǎ kě yǐ qǐng tóng shì bāng máng ma？",
+  "pyOptions": [
+   "Kě yǐ",
+   "Bù kě yǐ， yī dìng yào zì jǐ dǎ"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "如果遲到，會被記____。",
+  "a": [
+   "警告"
+  ],
+  "py": "Rú guǒ chí dào， huì bèi jì ____。",
+  "apy": [
+   "Jǐng gào"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "如果沒吃____，會沒精神上班。",
+  "a": [
+   "早餐"
+  ],
+  "py": "Rú guǒ méi chī ____， huì méi jīng shén shàng bān。",
+  "apy": [
+   "Zǎo cān"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "mcq",
+  "q": "為什麼主管說打卡一定要自己打？",
+  "options": [
+   "因為比較快",
+   "因為這是規定，被發現會被記警告",
+   "因為主管喜歡看"
+  ],
+  "ans": 1,
+  "py": "Wèi shén me zhǔ guǎn shuō dǎ kǎ yī dìng yào zì jǐ dǎ？",
+  "pyOptions": [
+   "Yīn wèi bǐ jiào kuài",
+   "Yīn wèi zhè shì guī dìng， bèi fā xiàn huì bèi jì jǐng gào",
+   "Yīn wèi zhǔ guǎn xǐ huān kàn"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "聽不懂的時候應該____，因為問問題不是____的事。",
+  "a": [
+   "馬上發問",
+   "丟臉"
+  ],
+  "multi": true,
+  "py": "Tīng bù dǒng de shí hòu yīng gāi ____， yīn wèi wèn wèn tí bú shì ____ de shì。",
+  "apy": [
+   "Mǎ shàng fā wèn",
+   "Diū liǎn"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "mcq",
+  "q": "不能來上班時，應該怎麼做？",
+  "options": [
+   "直接不來",
+   "先跟主管請假",
+   "請同事幫忙打卡"
+  ],
+  "ans": 1,
+  "py": "Bù néng lái shàng bān shí， yīng gāi zěn me zuò？",
+  "pyOptions": [
+   "Zhí jiē bù lái",
+   "Xiān gēn zhǔ guǎn qǐng jiǎ",
+   "Qǐng tóng shì bāng máng dǎ kǎ"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "（開放式）請用自己的話說明：為什麼「打卡一定要自己打」很重要？",
+  "a": [],
+  "open": true,
+  "sample": "因為這是公司的規定，如果請別人幫忙打卡，會被記警告，情況嚴重甚至會被退廠。",
+  "py": "（kāi fàng shì） qǐng yòng zì jǐ de huà shuō míng： wèi shén me 「dǎ kǎ yī dìng yào zì jǐ dǎ」 hěn zhòng yào？",
+  "apy": [],
+  "samplePy": "Yīn wèi zhè shì gōng sī de guī dìng， rú guǒ qǐng bié rén bāng máng dǎ kǎ， huì bèi jì jǐng gào， qíng kuàng yán zhòng shèn zhì huì bèi tuì chǎng。"
+ },
+ {
+  "level": "C1",
+  "type": "mcq",
+  "q": "如果違規情況嚴重，可能會怎麼樣？",
+  "options": [
+   "被記警告",
+   "被退廠",
+   "被稱讚"
+  ],
+  "ans": 1,
+  "py": "Rú guǒ wéi guī qíng kuàng yán zhòng， kě néng huì zěn me yàng？",
+  "pyOptions": [
+   "Bèi jì jǐng gào",
+   "Bèi tuì chǎng",
+   "Bèi chēng zàn"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "（開放式）如果你是新人，請用「一定要」和「不可以...也不可以...」各寫一句話，介紹自己會遵守的規定。",
+  "a": [],
+  "open": true,
+  "sample": "我一定要準時打卡；上班時不可以玩手機，也不可以聊天。",
+  "py": "（kāi fàng shì） rú guǒ nǐ shì xīn rén， qǐng yòng 「yī dìng yào」 hé 「bù kě yǐ... yě bù kě yǐ...」 gè xiě yī jù huà， jiè shào zì jǐ huì zūn shǒu de guī dìng。",
+  "apy": [],
+  "samplePy": "Wǒ yī dìng yào zhǔn shí dǎ kǎ； shàng bān shí bù kě yǐ wán shǒu jī， yě bù kě yǐ liáo tiān。"
+ }
+];
+
+const combined9 = [
+ {
+  "level": "A1",
+  "type": "fill",
+  "q": "他每天早上八點準時____。",
+  "a": [
+   "上班"
+  ],
+  "py": "Tā měi tiān zǎo shàng bā diǎn zhǔn shí ____。",
+  "apy": [
+   "Shàng bān"
+  ]
+ },
+ {
+  "level": "A1",
+  "type": "fill",
+  "q": "不能來上班的時候，要先____主管。",
+  "a": [
+   "跟",
+   "告訴",
+   "跟主管說",
+   "告訴主管"
+  ],
+  "py": "Bù néng lái shàng bān de shí hòu， yào xiān ____ zhǔ guǎn。",
+  "apy": [
+   "Gēn",
+   "Gào sù",
+   "Gēn zhǔ guǎn shuō",
+   "Gào sù zhǔ guǎn"
+  ]
+ },
+ {
+  "level": "A1",
+  "type": "translate",
+  "dir": "vi2cn",
+  "q": "Không được đi trễ.",
+  "a": [
+   "不可以遲到"
+  ],
+  "py": "",
+  "apy": [
+   "Bù kě yǐ chí dào"
+  ]
+ },
+ {
+  "level": "A1",
+  "type": "translate",
+  "dir": "id2cn",
+  "q": "Tidak boleh terlambat.",
+  "a": [
+   "不可以遲到"
+  ],
+  "py": "",
+  "apy": [
+   "Bù kě yǐ chí dào"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "translate",
+  "dir": "cn2vi",
+  "q": "打卡一定要自己打。",
+  "a": [
+   "Chấm công nhất định phải tự mình làm",
+   "chấm công nhất định phải tự mình làm."
+  ],
+  "py": "Dǎ kǎ yī dìng yào zì jǐ dǎ。",
+  "apy": [
+   "",
+   ""
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "reorder",
+  "q": "也不可以 / 不可以 / 遲到 / 早退",
+  "a": [
+   "不可以遲到，也不可以早退"
+  ],
+  "py": "Yě bù kě yǐ / bù kě yǐ / chí dào / zǎo tuì",
+  "apy": [
+   "Bù kě yǐ chí dào， yě bù kě yǐ zǎo tuì"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "reorder",
+  "q": "一定 / 自己 / 要 / 打卡",
+  "a": [
+   "打卡一定要自己打"
+  ],
+  "py": "Yī dìng / zì jǐ / yào / dǎ kǎ",
+  "apy": [
+   "Dǎ kǎ yī dìng yào zì jǐ dǎ"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "請用「如果...，會...」：條件是「被發現幫忙打卡」。",
+  "a": [
+   "如果被發現幫忙打卡，會被記警告"
+  ],
+  "py": "Qǐng yòng 「rú guǒ...， huì...」： tiáo jiàn shì 「bèi fā xiàn bāng máng dǎ kǎ」。",
+  "apy": [
+   "Rú guǒ bèi fā xiàn bāng máng dǎ kǎ， huì bèi jì jǐng gào"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "請用「一定要」：（有問題 / 馬上發問）",
+  "a": [
+   "有問題一定要馬上發問"
+  ],
+  "py": "Qǐng yòng 「yī dìng yào」：（yǒu wèn tí / mǎ shàng fā wèn）",
+  "apy": [
+   "Yǒu wèn tí yī dìng yào mǎ shàng fā wèn"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "mcq",
+  "q": "為什麼老師（主管）說要自己打卡？",
+  "options": [
+   "因為比較快",
+   "因為這是規定",
+   "因為主管要檢查",
+   "因為同學都不打"
+  ],
+  "ans": 1,
+  "py": "Wèi shén me lǎo shī （zhǔ guǎn） shuō yào zì jǐ dǎ kǎ？",
+  "pyOptions": [
+   "Yīn wèi bǐ jiào kuài",
+   "Yīn wèi zhè shì guī dìng",
+   "Yīn wèi zhǔ guǎn yào jiǎn chá",
+   "Yīn wèi tóng xué dōu bù dǎ"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "每天要____上班，不可以遲到。",
+  "a": [
+   "準時"
+  ],
+  "py": "Měi tiān yào ____ shàng bān， bù kě yǐ chí dào。",
+  "apy": [
+   "Zhǔn shí"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "有問題要馬上舉手____。",
+  "a": [
+   "發問"
+  ],
+  "py": "Yǒu wèn tí yào mǎ shàng jǔ shǒu ____。",
+  "apy": [
+   "Fā wèn"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "translate",
+  "dir": "id2cn",
+  "q": "Ada masalah harus segera bertanya.",
+  "a": [
+   "有問題要馬上發問",
+   "有問題一定要馬上發問"
+  ],
+  "py": "",
+  "apy": [
+   "Yǒu wèn tí yào mǎ shàng fā wèn",
+   "Yǒu wèn tí yī dìng yào mǎ shàng fā wèn"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "不能來上班時，要先跟____說。",
+  "a": [
+   "主管"
+  ],
+  "py": "Bù néng lái shàng bān shí， yào xiān gēn ____ shuō。",
+  "apy": [
+   "Zhǔ guǎn"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "（開放式）請說明「丟臉」的意思，並用它造一個句子。",
+  "a": [],
+  "open": true,
+  "sample": "「丟臉」是感到尷尬、沒面子的意思。例句：問問題不是丟臉的事。",
+  "py": "（kāi fàng shì） qǐng shuō míng 「diū liǎn」 de yì sī， bìng yòng tā zào yī gè jù zi。",
+  "apy": [],
+  "samplePy": "「diū liǎn」 shì gǎn dào gān gà、 méi miàn zǐ de yì sī。 lì jù： wèn wèn tí bú shì diū liǎn de shì。"
+ },
+ {
+  "level": "C1",
+  "type": "mcq",
+  "q": "如果三個月沒有請假，可以得到什麼？",
+  "options": [
+   "獎金",
+   "假期",
+   "大功",
+   "新工作"
+  ],
+  "ans": 2,
+  "py": "Rú guǒ sān gè yuè méi yǒu qǐng jiǎ， kě yǐ dé dào shén me？",
+  "pyOptions": [
+   "Jiǎng jīn",
+   "Jiǎ qī",
+   "Dà gōng",
+   "Xīn gōng zuò"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "（開放式）請用「如果...，會...」和「不可以...，也不可以...」各寫一句你自己工作場所的規定。",
+  "a": [],
+  "open": true,
+  "sample": "如果表現很好，會記大功。上班時不可以遲到，也不可以早退。",
+  "py": "（kāi fàng shì） qǐng yòng 「rú guǒ...， huì...」 hé 「bù kě yǐ...， yě bù kě yǐ...」 gè xiě yī jù nǐ zì jǐ gōng zuò cháng suǒ de guī dìng。",
+  "apy": [],
+  "samplePy": "Rú guǒ biǎo xiàn hěn hǎo， huì jì dà gōng。 shàng bān shí bù kě yǐ chí dào， yě bù kě yǐ zǎo tuì。"
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "（改錯）請找出句子的問題並改正：「我早退了，主管沒有生氣。」",
+  "a": [],
+  "open": true,
+  "sample": "這句話語意矛盾，因為早退違規，主管應該會生氣或給警告，除非事先請假獲得同意。",
+  "py": "（gǎi cuò） qǐng zhǎo chū jù zi de wèn tí bìng gǎi zhèng：「wǒ zǎo tuì le， zhǔ guǎn méi yǒu shēng qì。」",
+  "apy": [],
+  "samplePy": "Zhè jù huà yǔ yì máo dùn， yīn wèi zǎo tuì wéi guī， zhǔ guǎn yīng gāi huì shēng qì huò gěi jǐng gào， chú fēi shì xiān qǐng jiǎ huò dé tóng yì。"
+ },
+ {
+  "level": "C1",
+  "type": "translate",
+  "dir": "id2cn",
+  "q": "Jika terlambat, akan dicatat peringatan.",
+  "a": [
+   "如果遲到，會被記警告"
+  ],
+  "py": "",
+  "apy": [
+   "Rú guǒ chí dào， huì bèi jì jǐng gào"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "translate",
+  "dir": "vi2cn",
+  "q": "Nếu vi phạm nghiêm trọng sẽ bị đuổi khỏi nơi thực tập.",
+  "a": [
+   "如果違規嚴重，會被退廠",
+   "違規嚴重的話會被退廠"
+  ],
+  "py": "",
+  "apy": [
+   "Rú guǒ wéi guī yán zhòng， huì bèi tuì chǎng",
+   "Wéi guī yán zhòng de huà huì bèi tuì chǎng"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "違規____的話會被退廠。",
+  "a": [
+   "嚴重"
+  ],
+  "py": "Wéi guī ____ de huà huì bèi tuì chǎng。",
+  "apy": [
+   "Yán zhòng"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "（開放式）請用今天學的詞語（至少5個），寫一段話介紹台灣公司的上班規定。",
+  "a": [],
+  "open": true,
+  "sample": "在台灣，員工一定要準時上班，不可以遲到，也不可以早退。打卡一定要自己打，如果被發現幫忙別人打卡，會被記警告，情況嚴重的話還會被退廠。有問題要馬上舉手發問，問問題不是丟臉的事，因為表現好還可能記大功。",
+  "py": "（kāi fàng shì） qǐng yòng jīn tiān xué de cí yǔ （zhì shǎo 5 gè）， xiě yī duàn huà jiè shào tái wān gōng sī de shàng bān guī dìng。",
+  "apy": [],
+  "samplePy": "Zài tái wān， yuán gōng yī dìng yào zhǔn shí shàng bān， bù kě yǐ chí dào， yě bù kě yǐ zǎo tuì。 dǎ kǎ yī dìng yào zì jǐ dǎ， rú guǒ bèi fā xiàn bāng máng bié rén dǎ kǎ， huì bèi jì jǐng gào， qíng kuàng yán zhòng de huà huán huì bèi tuì chǎng。 yǒu wèn tí yào mǎ shàng jǔ shǒu fā wèn， wèn wèn tí bú shì diū liǎn de shì， yīn wèi biǎo xiàn hǎo huán kě néng jì dà gōng。"
+ },
+ {
+  "level": "B2",
+  "type": "mcq",
+  "q": "上班的時候，哪一件事是不可以的？",
+  "options": [
+   "舉手發問",
+   "準時上班",
+   "玩手機聊天",
+   "認真工作"
+  ],
+  "ans": 2,
+  "py": "Shàng bān de shí hòu， nǎ yī jiàn shì shì bù kě yǐ de？",
+  "pyOptions": [
+   "Jǔ shǒu fā wèn",
+   "Zhǔn shí shàng bān",
+   "Wán shǒu jī liáo tiān",
+   "Rèn zhēn gōng zuò"
+  ]
+ }
+];
+
+const culture9 = {
+ title:'台灣職場文化 Taiwanese Workplace Culture',
+ icon:'⏰',
+ cn:'在台灣，準時是非常重要的職場禮儀。如果要遲到，一定要事先打電話或發訊息給主管說明原因。在職場，稱呼主管時通常叫「主管」，表示尊重。實習期間要保持良好的態度和表現，這不只對成績有幫助，也是為未來的職業生涯打好基礎。',
+ vi:'Ở Đài Loan, đúng giờ là phép lịch sự nơi làm việc rất quan trọng. Nếu sắp đến trễ, nhất định phải gọi điện hoặc nhắn tin báo trước cho cấp trên, nói rõ lý do. Trong công ty, người ta thường gọi cấp trên là "主管" (zhǔguǎn) để thể hiện sự tôn trọng. Trong thời gian thực tập cần giữ thái độ và biểu hiện tốt — điều này không chỉ có lợi cho điểm số mà còn là nền tảng cho sự nghiệp sau này.',
+ id:'Di Taiwan, ketepatan waktu adalah etika kerja yang sangat penting. Jika akan terlambat, harus menelepon atau mengirim pesan kepada atasan terlebih dahulu untuk menjelaskan alasannya. Di tempat kerja, atasan biasanya dipanggil "主管" (zhǔguǎn) sebagai tanda hormat. Selama masa magang, harus menjaga sikap dan kinerja yang baik — ini tidak hanya bermanfaat untuk nilai, tetapi juga membangun dasar untuk karier masa depan.',
+ videos:[
+  {label:'台灣職場文化 / 外國人在台灣工作',url:'https://www.youtube.com/results?search_query=台灣+職場+文化+外國人+工作'},
+  {label:'Taiwan workplace etiquette for foreign workers',url:'https://www.youtube.com/results?search_query=Taiwan+workplace+etiquette+foreign+workers'},
+  {label:'打卡上班規定・遲到早退處理',url:'https://www.youtube.com/results?search_query=台灣+打卡+上班+遲到+規定'}
+ ]
+};
+
+/* =========================================================
+   DATA — LESSON 10
+   ========================================================= */
+const vocab10 = [
+ {h:'申請',p:'shēnqǐng',vi:'xin, đăng ký',id:'mengajukan',ex:'我要申請工作證。',exvi:'Tôi muốn xin giấy phép lao động.',exid:'Saya ingin mengajukan izin kerja.'},
+ {h:'居留證',p:'jūliú zhèng',vi:'thẻ cư trú (ARC)',id:'kartu izin tinggal (ARC)',ex:'有居留證才能申請工作證。',exvi:'Chỉ khi có thẻ cư trú mới được xin giấy phép lao động.',exid:'Hanya jika ada ARC, baru bisa mengajukan izin kerja.'},
+ {h:'工作證',p:'gōngzuò zhèng',vi:'giấy phép lao động',id:'izin kerja',ex:'有工作證才能合法工作。',exvi:'Chỉ khi có giấy phép lao động mới được làm việc hợp pháp.',exid:'Hanya jika ada izin kerja, baru bisa bekerja secara legal.'},
+ {h:'合法',p:'héfǎ',vi:'hợp pháp',id:'legal',ex:'要合法工作才不會被罰款。',exvi:'Phải làm việc hợp pháp thì mới không bị phạt tiền.',exid:'Harus bekerja secara legal agar tidak didenda.'},
+ {h:'到期',p:'dàoqī',vi:'hết hạn, đáo hạn',id:'jatuh tempo, kedaluwarsa',ex:'居留證快到期了，要續辦。',exvi:'Thẻ cư trú sắp hết hạn, phải gia hạn.',exid:'ARC akan segera kedaluwarsa, harus diperpanjang.'},
+ {h:'續辦',p:'xùbàn',vi:'gia hạn',id:'memperpanjang',ex:'到期前30天可以續辦。',exvi:'Có thể gia hạn trong vòng 30 ngày trước khi hết hạn.',exid:'Bisa diperpanjang dalam 30 hari sebelum jatuh tempo.'},
+ {h:'費用',p:'fèiyòng',vi:'phí, chi phí',id:'biaya',ex:'居留證費用每年1,000元。',exvi:'Phí thẻ cư trú là 1.000 Đài tệ mỗi năm.',exid:'Biaya ARC adalah NT$1.000 per tahun.'},
+ {h:'手續',p:'shǒuxù',vi:'thủ tục',id:'prosedur',ex:'申請手續很繁瑣。',exvi:'Thủ tục xin cấp rất rườm rà.',exid:'Prosedur pengajuannya sangat rumit.'},
+ {h:'教務處',p:'jiàowùchù',vi:'phòng giáo vụ',id:'Kantor Urusan Akademik',ex:'先去教務處蓋章。',exvi:'Trước tiên đến phòng giáo vụ đóng dấu.',exid:'Pertama pergi ke Kantor Urusan Akademik untuk minta stempel.'},
+ {h:'註冊章',p:'zhùcè zhāng',vi:'dấu đăng ký (trên thẻ sinh viên)',id:'stempel registrasi',ex:'學生證要蓋好註冊章。',exvi:'Thẻ sinh viên phải đóng dấu đăng ký đầy đủ.',exid:'Kartu mahasiswa harus memiliki stempel registrasi.'},
+ {h:'違規',p:'wéiguī',vi:'vi phạm quy định',id:'melanggar aturan',ex:'違規可能會被罰款。',exvi:'Vi phạm quy định có thể bị phạt tiền.',exid:'Melanggar aturan bisa didenda.'},
+ {h:'罰款',p:'fákuǎn',vi:'tiền phạt, bị phạt tiền',id:'denda',ex:'超時工作可能被罰款。',exvi:'Làm việc quá giờ có thể bị phạt tiền.',exid:'Bekerja lembur bisa kena denda.'},
+ {h:'吊銷',p:'diàoxiāo',vi:'thu hồi, hủy bỏ (giấy phép)',id:'mencabut (izin)',ex:'違規嚴重會吊銷工作證。',exvi:'Vi phạm nghiêm trọng sẽ bị thu hồi giấy phép lao động.',exid:'Pelanggaran serius akan mencabut izin kerja.'},
+ {h:'電子信箱',p:'diànzǐ xìnxiāng',vi:'hộp thư điện tử (email)',id:'email, kotak surat elektronik',ex:'送出後要每天查看電子信箱。',exvi:'Sau khi gửi phải kiểm tra email mỗi ngày.',exid:'Setelah mengirim, harus mengecek email setiap hari.'},
+ {h:'畢業',p:'bìyè',vi:'tốt nghiệp',id:'lulus',ex:'畢業後要自己處理事情。',exvi:'Sau khi tốt nghiệp phải tự mình xử lý mọi việc.',exid:'Setelah lulus, harus menangani urusan sendiri.'},
+ {h:'處理',p:'chǔlǐ',vi:'xử lý',id:'menangani',ex:'你要學會處理自己的事。',exvi:'Bạn phải học cách xử lý việc của chính mình.',exid:'Kamu harus belajar menangani urusanmu sendiri.'},
+ {h:'繁瑣',p:'fánsuǒ',vi:'rườm rà, phức tạp',id:'rumit, berbelit-belit',ex:'因為手續繁瑣，實習處會幫學生辦好。',exvi:'Vì thủ tục rườm rà, phòng thực tập sẽ giúp sinh viên làm.',exid:'Karena prosedurnya rumit, kantor magang akan membantu mahasiswa.'}
+];
+
+const advVocab10 = [
+ {h:'外籍人士',p:'wàijí rénshì',vi:'người nước ngoài',id:'warga negara asing'},
+ {h:'移民署',p:'yímín shǔ',vi:'Sở Di dân (Cục Di trú Quốc gia)',id:'Badan Imigrasi Nasional (NIA)'},
+ {h:'居留資格',p:'jūliú zīgé',vi:'tư cách cư trú',id:'kualifikasi/status tempat tinggal'},
+ {h:'逾期',p:'yúqī',vi:'quá hạn',id:'lewat batas waktu'}
+];
+
+const vocabEx10 = [
+ {
+  "level": "A1",
+  "q": "我要____工作證。",
+  "a": [
+   "申請"
+  ],
+  "py": "Wǒ yào ____ gōng zuò zhèng。",
+  "apy": [
+   "Shēn qǐng"
+  ]
+ },
+ {
+  "level": "A1",
+  "q": "外國學生在台灣要辦____和工作證。",
+  "a": [
+   "居留證"
+  ],
+  "py": "Wài guó xué shēng zài tái wān yào bàn ____ hé gōng zuò zhèng。",
+  "apy": [
+   "Jū liú zhèng"
+  ]
+ },
+ {
+  "level": "A2",
+  "q": "有工作證才能____工作。",
+  "a": [
+   "合法"
+  ],
+  "py": "Yǒu gōng zuò zhèng cái néng ____ gōng zuò。",
+  "apy": [
+   "Hé fǎ"
+  ]
+ },
+ {
+  "level": "A2",
+  "q": "居留證快____了，要續辦。",
+  "a": [
+   "到期"
+  ],
+  "py": "Jū liú zhèng kuài ____ le， yào xù bàn。",
+  "apy": [
+   "Dào qī"
+  ]
+ },
+ {
+  "level": "B1",
+  "q": "到期前30天可以____。",
+  "a": [
+   "續辦"
+  ],
+  "py": "Dào qī qián 30 tiān kě yǐ ____。",
+  "apy": [
+   "Xù bàn"
+  ]
+ },
+ {
+  "level": "B1",
+  "q": "居留證____每年1,000元。",
+  "a": [
+   "費用"
+  ],
+  "py": "Jū liú zhèng ____ měi nián 1,000 yuán。",
+  "apy": [
+   "Fèi yòng"
+  ]
+ },
+ {
+  "level": "B1",
+  "q": "申請____很繁瑣。",
+  "a": [
+   "手續"
+  ],
+  "py": "Shēn qǐng ____ hěn fán suǒ。",
+  "apy": [
+   "Shǒu xù"
+  ]
+ },
+ {
+  "level": "B2",
+  "q": "先到____把學生證蓋好____，再上網申請。",
+  "a": [
+   "教務處",
+   "註冊章"
+  ],
+  "multi": true,
+  "py": "Xiān dào ____ bǎ xué shēng zhèng gài hǎo ____， zài shàng wǎng shēn qǐng。",
+  "apy": [
+   "Jiào wù chǔ",
+   "Zhù cè zhāng"
+  ]
+ },
+ {
+  "level": "C1",
+  "q": "____可能會遭受____或吊銷工作證。",
+  "a": [
+   "違規",
+   "罰款"
+  ],
+  "multi": true,
+  "py": "____ kě néng huì zāo shòu ____ huò diào xiāo gōng zuò zhèng。",
+  "apy": [
+   "Wéi guī",
+   "Fá kuǎn"
+  ]
+ },
+ {
+  "level": "C2",
+  "q": "請用進階詞彙「逾期」、「居留資格」、「移民署」寫一段話。（開放式）",
+  "a": [],
+  "open": true,
+  "sample": "如果居留證逾期沒有續辦，可能會影響居留資格，這時候可以詢問學校實習處或移民署。",
+  "py": "Qǐng yòng jìn jiē cí huì 「yú qī」、「jū liú zī gé」、「yí mín shǔ」 xiě yī duàn huà。（kāi fàng shì）",
+  "apy": [],
+  "samplePy": "Rú guǒ jū liú zhèng yú qī méi yǒu xù bàn， kě néng huì yǐng xiǎng jū liú zī gé， zhè shí hòu kě yǐ xún wèn xué xiào shí xí chǔ huò yí mín shǔ。"
+ }
+];
+
+const grammar10 = [
+ {art:'語法一',title:'一來＿＿，二來＿＿。',struct:'一來 + [原因1] + 二來 + [原因2]',
+  vi:'<b>Cấu trúc:</b> Một là [lý do 1], hai là [lý do 2]. Dùng để trình bày hai lý do cho một hành động hoặc quyết định.',
+  id:'<b>Struktur:</b> Pertama [alasan 1], kedua [alasan 2]. Digunakan untuk menyampaikan dua alasan dari suatu tindakan atau keputusan.',
+  examples:[
+   {cn:'一來為自己負責，二來讓別人放心。',py:'Yī lái wèi zìjǐ fùzé, èr lái ràng biérén fàngxīn.',tr:'Một là để tự chịu trách nhiệm, hai là để người khác yên tâm.'},
+   {cn:'一來可以有工作經驗，二來可以增加收入。',py:'Yī lái kěyǐ yǒu gōngzuò jīngyàn, èr lái kěyǐ zēngjiā shōurù.',tr:'Một là có thể có kinh nghiệm làm việc, hai là có thể tăng thu nhập.'}
+  ]},
+ {art:'語法二',title:'有＿＿才能＿＿ (V)。',struct:'有 + [條件] + 才能 + V',
+  vi:'<b>Cấu trúc:</b> Chỉ khi có [điều kiện] thì mới có thể [V]. Nhấn mạnh điều kiện tiên quyết bắt buộc.',
+  id:'<b>Struktur:</b> Hanya jika ada [kondisi], baru bisa [V]. Menekankan syarat mutlak yang harus dipenuhi lebih dulu.',
+  examples:[
+   {cn:'有居留證才能申請工作證。',py:'Yǒu jūliú zhèng cái néng shēnqǐng gōngzuò zhèng.',tr:'Chỉ khi có thẻ cư trú mới được xin giấy phép lao động.'},
+   {cn:'有工作證才能合法工作。',py:'Yǒu gōngzuò zhèng cái néng héfǎ gōngzuò.',tr:'Chỉ khi có giấy phép lao động mới được làm việc hợp pháp.'}
+  ]},
+ {art:'語法三',title:'＿＿，可能會＿＿或＿＿。',struct:'[條件] + 可能會 + [結果1] + 或 + [結果2]',
+  vi:'<b>Cấu trúc:</b> [Điều kiện], có thể sẽ [kết quả 1] hoặc [kết quả 2]. Dùng khi có hai hậu quả có thể xảy ra.',
+  id:'<b>Struktur:</b> [Kondisi], mungkin akan [hasil 1] atau [hasil 2]. Digunakan ketika ada dua kemungkinan akibat.',
+  examples:[
+   {cn:'違規可能會遭受罰款或吊銷工作證。',py:'Wéiguī kěnéng huì zāoshòu fákuǎn huò diàoxiāo gōngzuò zhèng.',tr:'Vi phạm có thể sẽ bị phạt tiền hoặc bị thu hồi giấy phép lao động.'},
+   {cn:'如果逾期，可能會被罰款或影響居留資格。',py:'Rúguǒ yúqī, kěnéng huì bèi fákuǎn huò yǐngxiǎng jūliú zīgé.',tr:'Nếu quá hạn, có thể sẽ bị phạt tiền hoặc ảnh hưởng đến tư cách cư trú.'}
+  ]}
+];
+
+const grammarEx10 = [
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "請用「一來...，二來...」完成句子。為什麼要自己辦工作證？（自己負責 / 畢業後要學會處理自己的事）",
+  "a": [
+   "一來為自己負責，二來因為畢業後你要學會處理自己的事情",
+   "一來為自己負責，二來畢業後要學會處理自己的事情"
+  ],
+  "py": "Qǐng yòng 「yī lái...， èr lái...」 wán chéng jù zi。 wèi shén me yào zì jǐ bàn gōng zuò zhèng？（zì jǐ fù zé / bì yè hòu yào xué huì chǔ lǐ zì jǐ de shì）",
+  "apy": [
+   "Yī lái wèi zì jǐ fù zé， èr lái yīn wèi bì yè hòu nǐ yào xué huì chǔ lǐ zì jǐ de shì qíng",
+   "Yī lái wèi zì jǐ fù zé， èr lái bì yè hòu yào xué huì chǔ lǐ zì jǐ de shì qíng"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "（開放式）請用「一來...，二來...」回答：為什麼要準時上班？",
+  "a": [],
+  "open": true,
+  "sample": "一來對主管表示尊重，二來讓工作可以順利進行。",
+  "py": "（kāi fàng shì） qǐng yòng 「yī lái...， èr lái...」 huí dá： wèi shén me yào zhǔn shí shàng bān？",
+  "apy": [],
+  "samplePy": "Yī lái duì zhǔ guǎn biǎo shì zūn zhòng， èr lái ràng gōng zuò kě yǐ shùn lì jìn háng。"
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "（開放式）請用「一來...，二來...」回答：為什麼要學中文？",
+  "a": [],
+  "open": true,
+  "sample": "一來可以跟同事、客戶溝通，二來可以更了解台灣文化。",
+  "py": "（kāi fàng shì） qǐng yòng 「yī lái...， èr lái...」 huí dá： wèi shén me yào xué zhōng wén？",
+  "apy": [],
+  "samplePy": "Yī lái kě yǐ gēn tóng shì、 kè hù gōu tōng， èr lái kě yǐ gēng liǎo jiě tái wān wén huà。"
+ },
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "請用「有...才能...」造句。（居留證 / 申請工作證）",
+  "a": [
+   "有居留證才能申請工作證"
+  ],
+  "py": "Qǐng yòng 「yǒu... cái néng...」 zào jù。（jū liú zhèng / shēn qǐng gōng zuò zhèng）",
+  "apy": [
+   "Yǒu jū liú zhèng cái néng shēn qǐng gōng zuò zhèng"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "請用「有...才能...」造句。（工作證 / 合法工作）",
+  "a": [
+   "有工作證才能合法工作"
+  ],
+  "py": "Qǐng yòng 「yǒu... cái néng...」 zào jù。（gōng zuò zhèng / hé fǎ gōng zuò）",
+  "apy": [
+   "Yǒu gōng zuò zhèng cái néng hé fǎ gōng zuò"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "請用「...可能會...或...」造句。（違規 / 罰款 / 吊銷工作證）",
+  "a": [
+   "違規可能會遭受罰款或吊銷工作證"
+  ],
+  "py": "Qǐng yòng 「... kě néng huì... huò...」 zào jù。（wéi guī / fá kuǎn / diào xiāo gōng zuò zhèng）",
+  "apy": [
+   "Wéi guī kě néng huì zāo shòu fá kuǎn huò diào xiāo gōng zuò zhèng"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "請用「...可能會...或...」造句。（逾期 / 罰款 / 影響居留資格）",
+  "a": [
+   "如果逾期，可能會被罰款或影響居留資格",
+   "逾期可能會被罰款或影響居留資格"
+  ],
+  "py": "Qǐng yòng 「... kě néng huì... huò...」 zào jù。（yú qī / fá kuǎn / yǐng xiǎng jū liú zī gé）",
+  "apy": [
+   "Rú guǒ yú qī， kě néng huì bèi fá kuǎn huò yǐng xiǎng jū liú zī gé",
+   "Yú qī kě néng huì bèi fá kuǎn huò yǐng xiǎng jū liú zī gé"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "mcq",
+  "q": "什麼時候應該辦居留證？",
+  "options": [
+   "到台灣三年後",
+   "到期前30天內",
+   "畢業前六個月",
+   "想工作的時候"
+  ],
+  "ans": 1,
+  "py": "Shén me shí hòu yīng gāi bàn jū liú zhèng？",
+  "pyOptions": [
+   "Dào tái wān sān nián hòu",
+   "Dào qī qián 30 tiān nèi",
+   "Bì yè qián liù gè yuè",
+   "Xiǎng gōng zuò de shí hòu"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "mcq",
+  "q": "關於工作證，下列哪一項是正確的？",
+  "options": [
+   "只要護照就可以申請",
+   "不用蓋學生證的章",
+   "要先蓋章才能申請",
+   "每週可以超過20小時"
+  ],
+  "ans": 2,
+  "py": "Guān yú gōng zuò zhèng， xià liè nǎ yī xiàng shì zhèng què de？",
+  "pyOptions": [
+   "Zhǐ yào hù zhào jiù kě yǐ shēn qǐng",
+   "Bù yòng gài xué shēng zhèng de zhāng",
+   "Yào xiān gài zhāng cái néng shēn qǐng",
+   "Měi zhōu kě yǐ chāo guò 20 xiǎo shí"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "mcq",
+  "q": "僑生申請居留證需要付多少錢？",
+  "options": [
+   "1,000元",
+   "300元",
+   "500元",
+   "免費"
+  ],
+  "ans": 2,
+  "py": "Qiáo shēng shēn qǐng jū liú zhèng xū yào fù duō shǎo qián？",
+  "pyOptions": [
+   "1,000 yuán",
+   "300 yuán",
+   "500 yuán",
+   "Miǎn fèi"
+  ]
+ }
+];
+
+const dialogue10 = [
+ {sp:'學生',cn:'老師，我想申請居留證和工作證，該怎麼做呢？',py:'Lǎoshī, wǒ xiǎng shēnqǐng jūliú zhèng hé gōngzuò zhèng, gāi zěnme zuò ne?',vi:'Thưa cô, em muốn xin thẻ cư trú và giấy phép lao động, em nên làm thế nào ạ?',id:'Bu guru, saya ingin mengajukan ARC dan izin kerja, apa yang harus saya lakukan?',role:1},
+ {sp:'老師',cn:'有居留證才能申請工作證。有工作證，才能合法到公司上班實習或在外面工讀。',py:'Yǒu jūliú zhèng cái néng shēnqǐng gōngzuò zhèng. Yǒu gōngzuò zhèng, cái néng héfǎ dào gōngsī shàngbān shíxí huò zài wàimiàn gōngdú.',vi:'Có thẻ cư trú mới được xin giấy phép lao động. Có giấy phép lao động thì mới được đi thực tập hợp pháp tại công ty hoặc đi làm thêm bên ngoài.',id:'Harus punya ARC dulu baru bisa mengajukan izin kerja. Dengan izin kerja, baru bisa magang di perusahaan atau bekerja paruh waktu secara legal.',role:2},
+ {sp:'學生',cn:'申請居留證要準備什麼？',py:'Shēnqǐng jūliú zhèng yào zhǔnbèi shénme?',vi:'Xin thẻ cư trú cần chuẩn bị những gì ạ?',id:'Untuk mengajukan ARC perlu menyiapkan apa saja?',role:1},
+ {sp:'老師',cn:'可以在到期前30天內續辦，費用每年1,000元，僑生只要付500元。因為手續繁瑣，實習處會幫學生辦好。',py:'Kěyǐ zài dàoqī qián sānshí tiān nèi xùbàn, fèiyòng měi nián yīqiān yuán, qiáoshēng zhǐyào fù wǔbǎi yuán. Yīnwèi shǒuxù fánsuǒ, shíxíchù huì bāng xuéshēng bànhǎo.',vi:'Có thể gia hạn trong vòng 30 ngày trước khi hết hạn, phí mỗi năm 1.000 Đài tệ, sinh viên Hoa kiều chỉ cần trả 500 Đài tệ. Vì thủ tục rườm rà, phòng thực tập sẽ giúp sinh viên làm.',id:'Bisa diperpanjang dalam 30 hari sebelum jatuh tempo, biaya NT$1.000 per tahun, mahasiswa Tionghoa perantauan hanya bayar NT$500. Karena prosedurnya rumit, kantor magang akan membantu mahasiswa.',role:2},
+ {sp:'學生',cn:'工作證要怎麼辦？',py:'Gōngzuò zhèng yào zěnme bàn?',vi:'Vậy giấy phép lao động thì làm thế nào ạ?',id:'Bagaimana cara mengurus izin kerja?',role:1},
+ {sp:'老師',cn:'先到教務處把學生證蓋好註冊章，再上網申請。申請費用是100元。',py:'Xiān dào jiàowùchù bǎ xuéshēng zhèng gài hǎo zhùcè zhāng, zài shàngwǎng shēnqǐng. Shēnqǐng fèiyòng shì yìbǎi yuán.',vi:'Trước tiên đến phòng giáo vụ đóng dấu đăng ký lên thẻ sinh viên, rồi mới nộp đơn trực tuyến. Phí đăng ký là 100 Đài tệ.',id:'Pertama pergi ke Kantor Urusan Akademik untuk minta stempel registrasi di kartu mahasiswa, lalu daftar online. Biaya pendaftaran NT$100.',role:2},
+ {sp:'老師',cn:'要自己學會辦工作證，不要叫老師幫你辦。一來為自己負責，二來因為畢業後你要學會處理自己的事情。',py:'Yào zìjǐ xuéhuì bàn gōngzuòzhèng, búyào jiào lǎoshī bāng nǐ bàn. Yīlái wèi zìjǐ fùzé, èrlái yīnwèi bìyè hòu nǐ yào xuéhuì chǔlǐ zìjǐ de shìqing.',vi:'Em phải tự học cách làm giấy phép lao động, đừng nhờ cô làm hộ. Một là để tự chịu trách nhiệm, hai là vì sau khi tốt nghiệp em phải học cách xử lý việc của chính mình.',id:'Kamu harus belajar mengurus izin kerja sendiri, jangan minta guru mengurusnya. Pertama untuk tanggung jawabmu sendiri, kedua karena setelah lulus kamu harus belajar menangani urusanmu sendiri.',role:2},
+ {sp:'老師',cn:'送出資料後，要每天查看電子信箱。',py:'Sòngchū zīliào hòu, yào měitiān chákàn diànzǐ xìnxiāng.',vi:'Sau khi gửi hồ sơ, phải kiểm tra email mỗi ngày.',id:'Setelah mengirim data, harus mengecek email setiap hari.',role:2},
+ {sp:'老師',cn:'每週工作時間不得超過20小時，違規可能會遭受罰款或吊銷工作證。',py:'Měi zhōu gōngzuò shíjiān bùdé chāoguò èrshí xiǎoshí, wéiguī kěnéng huì zāoshòu fákuǎn huò diàoxiāo gōngzuòzhèng.',vi:'Mỗi tuần thời gian làm việc không được vượt quá 20 tiếng, vi phạm có thể sẽ bị phạt tiền hoặc bị thu hồi giấy phép lao động.',id:'Setiap minggu waktu kerja tidak boleh melebihi 20 jam, pelanggaran bisa didenda atau izin kerjanya dicabut.',role:2}
+];
+
+const readingQ10 = [
+ {
+  "level": "A1",
+  "type": "mcq",
+  "q": "申請工作證前，要先有什麼？",
+  "options": [
+   "護照",
+   "居留證",
+   "畢業證書"
+  ],
+  "ans": 1,
+  "py": "Shēn qǐng gōng zuò zhèng qián， yào xiān yǒu shén me？",
+  "pyOptions": [
+   "Hù zhào",
+   "Jū liú zhèng",
+   "Bì yè zhèng shū"
+  ]
+ },
+ {
+  "level": "A1",
+  "type": "fill",
+  "q": "居留證費用每年____元。",
+  "a": [
+   "1000",
+   "1,000",
+   "一千"
+  ],
+  "py": "Jū liú zhèng fèi yòng měi nián ____ yuán。",
+  "apy": [
+   "",
+   "",
+   "Yī qiān"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "僑生只要付____元。",
+  "a": [
+   "500",
+   "五百"
+  ],
+  "py": "Qiáo shēng zhǐ yào fù ____ yuán。",
+  "apy": [
+   "",
+   "Wǔ bǎi"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "mcq",
+  "q": "可以在到期前幾天內續辦？",
+  "options": [
+   "10天",
+   "20天",
+   "30天",
+   "60天"
+  ],
+  "ans": 2,
+  "py": "Kě yǐ zài dào qī qián jī tiān nèi xù bàn？",
+  "pyOptions": [
+   "10 tiān",
+   "20 tiān",
+   "30 tiān",
+   "60 tiān"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "辦工作證要先到____把學生證蓋好____。",
+  "a": [
+   "教務處",
+   "註冊章"
+  ],
+  "multi": true,
+  "py": "Bàn gōng zuò zhèng yào xiān dào ____ bǎ xué shēng zhèng gài hǎo ____。",
+  "apy": [
+   "Jiào wù chǔ",
+   "Zhù cè zhāng"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "申請工作證費用是____元。",
+  "a": [
+   "100",
+   "一百"
+  ],
+  "py": "Shēn qǐng gōng zuò zhèng fèi yòng shì ____ yuán。",
+  "apy": [
+   "",
+   "Yī bǎi"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "mcq",
+  "q": "為什麼老師要學生自己辦工作證？",
+  "options": [
+   "因為老師很忙",
+   "一來為自己負責，二來要學會處理自己的事情",
+   "因為學校規定"
+  ],
+  "ans": 1,
+  "py": "Wèi shén me lǎo shī yào xué shēng zì jǐ bàn gōng zuò zhèng？",
+  "pyOptions": [
+   "Yīn wèi lǎo shī hěn máng",
+   "Yī lái wèi zì jǐ fù zé， èr lái yào xué huì chǔ lǐ zì jǐ de shì qíng",
+   "Yīn wèi xué xiào guī dìng"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "送出資料後要每天查看____。",
+  "a": [
+   "電子信箱"
+  ],
+  "py": "Sòng chū zī liào hòu yào měi tiān chá kàn ____。",
+  "apy": [
+   "Diàn zǐ xìn xiāng"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "mcq",
+  "q": "每週工作時間不能超過幾小時？",
+  "options": [
+   "15小時",
+   "20小時",
+   "25小時",
+   "30小時"
+  ],
+  "ans": 1,
+  "py": "Měi zhōu gōng zuò shí jiān bù néng chāo guò jī xiǎo shí？",
+  "pyOptions": [
+   "15 xiǎo shí",
+   "20 xiǎo shí",
+   "25 xiǎo shí",
+   "30 xiǎo shí"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "（開放式）違規會有什麼後果？請用課文的句子回答。",
+  "a": [],
+  "open": true,
+  "sample": "違規可能會遭受罰款或吊銷工作證。",
+  "py": "（kāi fàng shì） wéi guī huì yǒu shén me hòu guǒ？ qǐng yòng kè wén de jù zi huí dá。",
+  "apy": [],
+  "samplePy": "Wéi guī kě néng huì zāo shòu fá kuǎn huò diào xiāo gōng zuò zhèng。"
+ }
+];
+
+const combined10 = [
+ {
+  "level": "A1",
+  "type": "fill",
+  "q": "外籍學生要辦____和工作證。",
+  "a": [
+   "居留證"
+  ],
+  "py": "Wài jí xué shēng yào bàn ____ hé gōng zuò zhèng。",
+  "apy": [
+   "Jū liú zhèng"
+  ]
+ },
+ {
+  "level": "A1",
+  "type": "translate",
+  "dir": "vi2cn",
+  "q": "Tôi muốn xin giấy phép lao động.",
+  "a": [
+   "我想申請工作證",
+   "我要申請工作證"
+  ],
+  "py": "",
+  "apy": [
+   "Wǒ xiǎng shēn qǐng gōng zuò zhèng",
+   "Wǒ yào shēn qǐng gōng zuò zhèng"
+  ]
+ },
+ {
+  "level": "A1",
+  "type": "translate",
+  "dir": "id2cn",
+  "q": "Saya ingin mengajukan izin kerja.",
+  "a": [
+   "我想申請工作證",
+   "我要申請工作證"
+  ],
+  "py": "",
+  "apy": [
+   "Wǒ xiǎng shēn qǐng gōng zuò zhèng",
+   "Wǒ yào shēn qǐng gōng zuò zhèng"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "translate",
+  "dir": "cn2vi",
+  "q": "有居留證才能申請工作證。",
+  "a": [
+   "Chỉ khi có thẻ cư trú mới được xin giấy phép lao động",
+   "chỉ khi có thẻ cư trú mới được xin giấy phép lao động"
+  ],
+  "py": "Yǒu jū liú zhèng cái néng shēn qǐng gōng zuò zhèng。",
+  "apy": [
+   "",
+   ""
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "reorder",
+  "q": "申請工作證 / 才能 / 有 / 居留證",
+  "a": [
+   "有居留證才能申請工作證"
+  ],
+  "py": "Shēn qǐng gōng zuò zhèng / cái néng / yǒu / jū liú zhèng",
+  "apy": [
+   "Yǒu jū liú zhèng cái néng shēn qǐng gōng zuò zhèng"
+  ]
+ },
+ {
+  "level": "A2",
+  "type": "reorder",
+  "q": "吊銷工作證 / 或 / 罰款 / 可能會 / 違規",
+  "a": [
+   "違規可能會遭受罰款或吊銷工作證"
+  ],
+  "py": "Diào xiāo gōng zuò zhèng / huò / fá kuǎn / kě néng huì / wéi guī",
+  "apy": [
+   "Wéi guī kě néng huì zāo shòu fá kuǎn huò diào xiāo gōng zuò zhèng"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "居留證____前30天可以續辦。",
+  "a": [
+   "到期"
+  ],
+  "py": "Jū liú zhèng ____ qián 30 tiān kě yǐ xù bàn。",
+  "apy": [
+   "Dào qī"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "因為手續很____，所以實習處會幫忙。",
+  "a": [
+   "繁瑣"
+  ],
+  "py": "Yīn wèi shǒu xù hěn ____， suǒ yǐ shí xí chǔ huì bāng máng。",
+  "apy": [
+   "Fán suǒ"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "（開放式）為什麼要自己辦手續，不要叫老師幫忙？請用「一來...，二來...」回答。",
+  "a": [],
+  "open": true,
+  "sample": "一來為自己負責，二來要學會處理自己的事情。",
+  "py": "（kāi fàng shì） wèi shén me yào zì jǐ bàn shǒu xù， bú yào jiào lǎo shī bāng máng？ qǐng yòng 「yī lái...， èr lái...」 huí dá。",
+  "apy": [],
+  "samplePy": "Yī lái wèi zì jǐ fù zé， èr lái yào xué huì chǔ lǐ zì jǐ de shì qíng。"
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "如果逾期沒有續辦，可能會____居留資格。",
+  "a": [
+   "影響"
+  ],
+  "py": "Rú guǒ yú qī méi yǒu xù bàn， kě néng huì ____ jū liú zī gé。",
+  "apy": [
+   "Yǐng xiǎng"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "translate",
+  "dir": "id2cn",
+  "q": "Jika lewat batas waktu, mungkin akan didenda.",
+  "a": [
+   "如果逾期，可能會被罰款"
+  ],
+  "py": "",
+  "apy": [
+   "Rú guǒ yú qī， kě néng huì bèi fá kuǎn"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "mcq",
+  "q": "外籍人士辦文件遇到問題可以問誰？",
+  "options": [
+   "教務處或移民署",
+   "警察局",
+   "銀行"
+  ],
+  "ans": 0,
+  "py": "Wài jí rén shì bàn wén jiàn yù dào wèn tí kě yǐ wèn shuí？",
+  "pyOptions": [
+   "Jiào wù chǔ huò yí mín shǔ",
+   "Jǐng chá jú",
+   "Yín háng"
+  ]
+ },
+ {
+  "level": "B2",
+  "type": "fill",
+  "q": "（開放式）請解釋「吊銷」和「罰款」的差別。",
+  "a": [],
+  "open": true,
+  "sample": "「罰款」是要求繳交一筆金錢作為處罰；「吊銷」是取消、收回原本已核發的證件或資格，例如工作證。",
+  "py": "（kāi fàng shì） qǐng jiě shì 「diào xiāo」 hé 「fá kuǎn」 de chà bié。",
+  "apy": [],
+  "samplePy": "「fá kuǎn」 shì yāo qiú jiǎo jiāo yī bǐ jīn qián zuò wéi chǔ fá；「diào xiāo」 shì qǔ xiāo、 shōu huí yuán běn yǐ hé fā de zhèng jiàn huò zī gé， lì rú gōng zuò zhèng。"
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "每週工作時間不得超過20小時，____可能會遭受罰款或吊銷工作證。",
+  "a": [
+   "違規"
+  ],
+  "py": "Měi zhōu gōng zuò shí jiān bù dé chāo guò 20 xiǎo shí，____ kě néng huì zāo shòu fá kuǎn huò diào xiāo gōng zuò zhèng。",
+  "apy": [
+   "Wéi guī"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "translate",
+  "dir": "id2cn",
+  "q": "Harus memperpanjang ARC sebelum jatuh tempo.",
+  "a": [
+   "居留證到期前要續辦"
+  ],
+  "py": "",
+  "apy": [
+   "Jū liú zhèng dào qī qián yào xù bàn"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "translate",
+  "dir": "vi2cn",
+  "q": "Phải gia hạn ARC trước khi hết hạn.",
+  "a": [
+   "居留證到期前要續辦"
+  ],
+  "py": "",
+  "apy": [
+   "Jū liú zhèng dào qī qián yào xù bàn"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "mcq",
+  "q": "工作證申請費用是多少？",
+  "options": [
+   "100元",
+   "500元",
+   "1,000元"
+  ],
+  "ans": 0,
+  "py": "Gōng zuò zhèng shēn qǐng fèi yòng shì duō shǎo？",
+  "pyOptions": [
+   "100 yuán",
+   "500 yuán",
+   "1,000 yuán"
+  ]
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "（開放式）請用「續辦」、「到期」、「合法」三個詞造句。",
+  "a": [],
+  "open": true,
+  "sample": "居留證到期前要記得續辦，這樣才能繼續合法留在台灣。",
+  "py": "（kāi fàng shì） qǐng yòng 「xù bàn」、「dào qī」、「hé fǎ」 sān gè cí zào jù。",
+  "apy": [],
+  "samplePy": "Jū liú zhèng dào qī qián yào jì dé xù bàn， zhè yàng cái néng jì xù hé fǎ liú zài tái wān。"
+ },
+ {
+  "level": "C1",
+  "type": "fill",
+  "q": "（開放式）請寫一段話，說明外籍學生在台灣申請居留證和工作證的步驟。（至少使用5個生詞）",
+  "a": [],
+  "open": true,
+  "sample": "外籍學生要先申請居留證，有居留證才能申請工作證。辦工作證要先到教務處把學生證蓋好註冊章，再上網申請，費用是100元。送出資料後要每天查看電子信箱，違規可能會被罰款或吊銷工作證。",
+  "py": "（kāi fàng shì） qǐng xiě yī duàn huà， shuō míng wài jí xué shēng zài tái wān shēn qǐng jū liú zhèng hé gōng zuò zhèng de bù zhòu。（zhì shǎo shǐ yòng 5 gè shēng cí）",
+  "apy": [],
+  "samplePy": "Wài jí xué shēng yào xiān shēn qǐng jū liú zhèng， yǒu jū liú zhèng cái néng shēn qǐng gōng zuò zhèng。 bàn gōng zuò zhèng yào xiān dào jiào wù chǔ bǎ xué shēng zhèng gài hǎo zhù cè zhāng， zài shàng wǎng shēn qǐng， fèi yòng shì 100 yuán。 sòng chū zī liào hòu yào měi tiān chá kàn diàn zǐ xìn xiāng， wéi guī kě néng huì bèi fá kuǎn huò diào xiāo gōng zuò zhèng。"
+ },
+ {
+  "level": "A2",
+  "type": "fill",
+  "q": "學生證要蓋好____才能申請工作證。",
+  "a": [
+   "註冊章"
+  ],
+  "py": "Xué shēng zhèng yào gài hǎo ____ cái néng shēn qǐng gōng zuò zhèng。",
+  "apy": [
+   "Zhù cè zhāng"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "fill",
+  "q": "送出資料後要每天查看____，才不會錯過通知。",
+  "a": [
+   "電子信箱"
+  ],
+  "py": "Sòng chū zī liào hòu yào měi tiān chá kàn ____， cái bù huì cuò guò tōng zhī。",
+  "apy": [
+   "Diàn zǐ xìn xiāng"
+  ]
+ },
+ {
+  "level": "B1",
+  "type": "mcq",
+  "q": "誰會幫學生辦理居留證比較複雜的手續？",
+  "options": [
+   "老師",
+   "實習處",
+   "移民署"
+  ],
+  "ans": 1,
+  "py": "Shuí huì bāng xué shēng bàn lǐ jū liú zhèng bǐ jiào fù zá de shǒu xù？",
+  "pyOptions": [
+   "Lǎo shī",
+   "Shí xí chǔ",
+   "Yí mín shǔ"
+  ]
+ },
+ {
+  "level": "C2",
+  "type": "fill",
+  "q": "（開放式討論）請比較台灣與你自己國家外籍學生辦理居留證/工作許可的制度有什麼不同？",
+  "a": [],
+  "open": true,
+  "sample": "（開放式問題，鼓勵學生用中文比較兩國制度的異同，例如費用、期限、辦理單位等。）",
+  "py": "（kāi fàng shì tǎo lùn） qǐng bǐ jiào tái wān yǔ nǐ zì jǐ guó jiā wài jí xué shēng bàn lǐ jū liú zhèng / gōng zuò xū kě de zhì dù yǒu shén me bù tóng？",
+  "apy": [],
+  "samplePy": "（kāi fàng shì wèn tí， gǔ lì xué shēng yòng zhōng wén bǐ jiào liǎng guó zhì dù de yì tóng， lì rú fèi yòng、 qī xiàn、 bàn lǐ dān wèi děng。）"
+ }
+];
+
+const culture10 = {
+ title:'在台灣生活的重要文件 Important Documents in Taiwan',
+ icon:'📄',
+ cn:'在台灣的外籍學生需要兩個重要文件：居留證（ARC）和工作證。兩個文件都有期限，一定要記得在到期前辦理續辦。工作證每學年都要重新申請，且每週工作不能超過20小時，這是勞動法令的規定。辦理這些文件時，如果有問題，可以詢問學校實習處或移民署。',
+ vi:'Du học sinh nước ngoài tại Đài Loan cần hai loại giấy tờ quan trọng: Thẻ cư trú (ARC) và Giấy phép lao động. Cả hai đều có thời hạn, nhất định phải nhớ gia hạn trước khi hết hạn. Giấy phép lao động phải xin lại mỗi năm học, và mỗi tuần không được làm việc quá 20 tiếng — đây là quy định của luật lao động. Khi làm các giấy tờ này, nếu có thắc mắc có thể hỏi phòng thực tập của trường hoặc Sở Di dân (Cục Di trú Quốc gia).',
+ id:'Mahasiswa asing di Taiwan memerlukan dua dokumen penting: Kartu Izin Tinggal (ARC) dan Izin Kerja. Keduanya memiliki tanggal kedaluwarsa — pastikan untuk memperpanjang sebelum habis masa berlaku. Izin kerja harus diajukan ulang setiap tahun ajaran, dan tidak boleh bekerja lebih dari 20 jam per minggu sesuai peraturan ketenagakerjaan. Jika ada pertanyaan saat mengurus dokumen ini, dapat menghubungi kantor magang sekolah atau Badan Imigrasi Nasional (NIA).',
+ videos:[
+  {label:'ARC 居留證申請教學（外籍學生）',url:'https://www.youtube.com/results?search_query=ARC+居留證+申請+教學+外籍學生'},
+  {label:'Taiwan work permit for international students',url:'https://www.youtube.com/results?search_query=Taiwan+work+permit+international+students+guide'},
+  {label:'移民署 NIA 業務介紹',url:'https://www.youtube.com/results?search_query=移民署+NIA+外籍人士+業務+介紹'}
+ ]
+};
+
+/* =========================================================
+   RENDER ENGINE
+   ========================================================= */
+const sectionDefs = [
+ {key:'vocab', num:'01', label:'Từ vựng · 生詞'},
+ {key:'grammar', num:'02', label:'Ngữ pháp · 語法'},
+ {key:'dialogue', num:'03', label:'Bài khóa · 課文'},
+ {key:'combined', num:'04', label:'Luyện tập tổng hợp'},
+ {key:'culture', num:'05', label:'Văn hóa · 文化'}
+];
+
+function esc(s){return (s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function normalize(s){
+  return (s||'').replace(/[，。、！？\s]/g,'').replace(/,/g,'').trim();
+}
+
+function answerWithPinyin(ex){
+  if(!ex.a || !ex.a.length) return '';
+  if(ex.apy && ex.apy.length){
+    return ex.a.map((a,i)=> esc(a) + (ex.apy[i]?(' <i>('+esc(ex.apy[i])+')</i>'):'')).join(' / ');
+  }
+  return esc(ex.a.join(' / '));
+}
+
+function checkAnswerEl(ex, container){
+  const input = container.querySelector('.ans-input');
+  const fb = container.querySelector('.feedback');
+  const userVal = input.value;
+  let ok = false;
+  if(ex.open){
+    fb.className='feedback ok';
+    fb.innerHTML = '📝 Câu trả lời mở — hãy tự so sánh với gợi ý: <div class="answer">'+esc(ex.sample||'')+(ex.samplePy?' <br><i>('+esc(ex.samplePy)+')</i>':'')+'</div>';
+    return;
+  }
+  if(ex.multi){
+    ok = ex.a.every(part => normalize(userVal).includes(normalize(part)));
+  } else {
+    ok = ex.a.some(part => normalize(userVal)===normalize(part) || normalize(userVal).includes(normalize(part)));
+  }
+  if(ok){
+    fb.className='feedback ok';
+    fb.innerHTML = '✔ Chính xác! Rất tốt。 <span class="stamp">✓</span>';
+  } else {
+    fb.className='feedback no';
+    fb.innerHTML = '✘ Chưa đúng. Đáp án đúng: <div class="answer">'+answerWithPinyin(ex)+'</div>';
+  }
+}
+
+function renderFillExercise(ex, idx, prefix){
+  const div = document.createElement('div');
+  div.className='exercise';
+  const isChinesePrompt = ex.type!=='translate' || ex.dir==='cn2vi';
+  div.innerHTML = `
+    <div class="badge">${ex.level||'—'}</div>
+    <div class="qn">Câu ${idx+1}${ex.type==='translate'?(ex.dir==='vi2cn'?' · Dịch VI → 中文':ex.dir==='cn2vi'?' · Dịch 中文 → VI':' · Dịch ID → 中文'):ex.type==='reorder'?' · Sắp xếp câu':''}</div>
+    <div class="prompt"><span class="${ex.type==='fill'?'cn':''}">${esc(ex.q)}</span></div>
+    ${(ex.py && isChinesePrompt) ? `<div class="prompt-py">${esc(ex.py)}</div>` : ''}
+    <input type="text" class="ans-input" placeholder="Nhập câu trả lời...">
+    <div class="row">
+      <button class="btn">Kiểm tra</button>
+      ${ex.open?'':'<button class="btn secondary reveal">Xem đáp án</button>'}
+    </div>
+    <div class="feedback"></div>
+  `;
+  div.querySelector('.btn:not(.secondary)').addEventListener('click',()=>checkAnswerEl(ex, div));
+  const revealBtn = div.querySelector('.reveal');
+  if(revealBtn){
+    revealBtn.addEventListener('click',()=>{
+      const fb = div.querySelector('.feedback');
+      fb.className='feedback ok';
+      fb.innerHTML = 'Đáp án: <div class="answer">'+answerWithPinyin(ex)+'</div>';
+    });
+  }
+  return div;
+}
+
+function renderMcqExercise(ex, idx){
+  const div = document.createElement('div');
+  div.className='exercise';
+  div.innerHTML = `
+    <div class="badge">${ex.level||'—'}</div>
+    <div class="qn">Câu ${idx+1} · Trắc nghiệm</div>
+    <div class="prompt"><span class="cn">${esc(ex.q)}</span></div>
+    ${ex.py?`<div class="prompt-py">${esc(ex.py)}</div>`:''}
+    <div class="mcq-opts"></div>
+    <div class="feedback"></div>
+  `;
+  const opts = div.querySelector('.mcq-opts');
+  ex.options.forEach((opt,i)=>{
+    const b = document.createElement('button');
+    b.className='mcq-opt';
+    const py = (ex.pyOptions && ex.pyOptions[i]) ? `<span class="opt-py">${esc(ex.pyOptions[i])}</span>` : '';
+    b.innerHTML = esc(opt) + py;
+    b.addEventListener('click',()=>{
+      [...opts.children].forEach(c=>c.classList.remove('correct','wrong'));
+      const fb = div.querySelector('.feedback');
+      if(i===ex.ans){
+        b.classList.add('correct');
+        fb.className='feedback ok';
+        fb.innerHTML='✔ Chính xác! <span class="stamp">✓</span>';
+      } else {
+        b.classList.add('wrong');
+        opts.children[ex.ans].classList.add('correct');
+        fb.className='feedback no';
+        const rightPy = (ex.pyOptions && ex.pyOptions[ex.ans]) ? ' <i>('+esc(ex.pyOptions[ex.ans])+')</i>' : '';
+        fb.innerHTML='✘ Chưa đúng. Đáp án đúng là: <div class="answer">'+esc(ex.options[ex.ans])+rightPy+'</div>';
+      }
+    });
+    opts.appendChild(b);
+  });
+  return div;
+}
+
+function renderExerciseList(container, list){
+  container.innerHTML='';
+  list.forEach((ex,i)=>{
+    let node;
+    if(ex.type==='mcq') node = renderMcqExercise(ex,i);
+    else node = renderFillExercise(ex,i);
+    container.appendChild(node);
+  });
+}
+
+function buildVocabSection(container, vocab, exList, lessonLabel){
+  container.innerHTML = `
+    <div class="section-title"><span class="cn">01</span> Từ vựng · 生詞</div>
+    <div class="section-desc">Chạm vào thẻ để lật xem nghĩa tiếng Việt / Indonesia và câu ví dụ. Sau đó làm bài luyện tập điền khuyết bên dưới.</div>
+    <div class="vocab-grid"></div>
+    <h3 style="margin-top:26px;">Luyện tập điền khuyết (A1 → C2)</h3>
+    <div class="ex-list"></div>
+  `;
+  const grid = container.querySelector('.vocab-grid');
+  vocab.forEach(v=>{
+    const card = document.createElement('div');
+    card.className='flashcard';
+    card.innerHTML = `
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-front">
+          <div class="hz">${v.h}</div>
+          <div class="py">${v.p}</div>
+          <div class="tap">chạm để xem nghĩa · sentuh untuk arti</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="vi">🇻🇳 ${v.vi}</div>
+          <div class="id">🇮🇩 ${v.id}</div>
+          <div class="ex"><span class="cn">${v.ex}</span><br>${v.exvi}<br><i>${v.exid}</i></div>
+        </div>
+      </div>`;
+    card.addEventListener('click',()=>card.classList.toggle('flipped'));
+    grid.appendChild(card);
+  });
+  renderExerciseList(container.querySelector('.ex-list'), exList);
+}
+
+function buildGrammarSection(container, grammar, exList){
+  container.innerHTML = `
+    <div class="section-title"><span class="cn">02</span> Ngữ pháp · 語法</div>
+    <div class="section-desc">Mỗi mẫu câu được giải thích song ngữ Việt–Indonesia, kèm ví dụ trích từ bài học.</div>
+    <div class="gram-list"></div>
+    <h3 style="margin-top:26px;">Luyện tập tương tác</h3>
+    <div class="ex-list"></div>
+  `;
+  const gl = container.querySelector('.gram-list');
+  grammar.forEach(g=>{
+    const card = document.createElement('div');
+    card.className='gram-card';
+    card.innerHTML = `
+      <div class="gram-head"><span>${g.title}</span><span class="article">${g.art}</span></div>
+      <div class="gram-struct">${g.struct}</div>
+      <div class="gram-body">
+        <div class="gram-expl">
+          <div class="lang-block">${g.vi}</div>
+          <div class="lang-block">${g.id}</div>
+        </div>
+        <div class="gram-ex">
+          ${g.examples.map(e=>`<div class="gram-ex-item"><div class="cn">${e.cn}</div><div class="py">${e.py}</div><div class="tr">${e.tr}</div></div>`).join('')}
+        </div>
+      </div>`;
+    gl.appendChild(card);
+  });
+  renderExerciseList(container.querySelector('.ex-list'), exList);
+}
+
+let voices=[];
+function loadVoices(){voices = window.speechSynthesis ? window.speechSynthesis.getVoices():[];}
+if(window.speechSynthesis){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+function speak(text){
+  if(!window.speechSynthesis){alert('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.');return;}
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const zh = voices.find(v=>v.lang && v.lang.toLowerCase().includes('zh'));
+  if(zh) u.voice = zh;
+  u.lang = 'zh-TW';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function buildDialogueSection(container, dialogue, readingQ){
+  container.innerHTML = `
+    <div class="section-title"><span class="cn">03</span> Bài khóa · 課文</div>
+    <div class="section-desc">Nhấn nút loa 🔊 để nghe từng câu, hoặc "Nghe toàn bộ" để nghe cả đoạn hội thoại. Bản dịch tiếng Việt và Indonesia ở dưới mỗi câu.</div>
+    <div class="dialogue-controls">
+      <button class="btn playall">🔊 Nghe toàn bộ bài khóa</button>
+      <button class="btn secondary stopall">⏹ Dừng</button>
+    </div>
+    <div class="dlines"></div>
+    <h3 style="margin-top:26px;">Câu hỏi đọc hiểu (dễ → nâng cao)</h3>
+    <div class="ex-list"></div>
+  `;
+  const dl = container.querySelector('.dlines');
+  dialogue.forEach(d=>{
+    const line = document.createElement('div');
+    line.className='dline role-'+d.role;
+    line.innerHTML = `
+      <div class="speaker-badge">${d.sp}</div>
+      <div class="dbubble">
+        <div class="cn">${d.cn} <button class="playbtn">🔊</button></div>
+        <div class="py">${d.py}</div>
+        <div class="tr-vi">${d.vi}</div>
+        <div class="tr-id">${d.id}</div>
+      </div>`;
+    line.querySelector('.playbtn').addEventListener('click',()=>speak(d.cn));
+    dl.appendChild(line);
+  });
+  container.querySelector('.playall').addEventListener('click',()=>{
+    if(!window.speechSynthesis){alert('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.');return;}
+    window.speechSynthesis.cancel();
+    dialogue.forEach(d=>{
+      const u = new SpeechSynthesisUtterance(d.cn);
+      const zh = voices.find(v=>v.lang && v.lang.toLowerCase().includes('zh'));
+      if(zh) u.voice=zh;
+      u.lang='zh-TW'; u.rate=0.92;
+      window.speechSynthesis.speak(u);
+    });
+  });
+  container.querySelector('.stopall').addEventListener('click',()=>{
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+  });
+  renderExerciseList(container.querySelector('.ex-list'), readingQ);
+}
+
+function buildCombinedSection(container, list){
+  container.innerHTML = `
+    <div class="section-title"><span class="cn">04</span> Luyện tập tổng hợp</div>
+    <div class="section-desc">Bao gồm bài tập gốc trong sách (trắc nghiệm, điền khuyết, sắp xếp câu, đặt câu) và các bài mở rộng kết hợp từ vựng + ngữ pháp + bài khóa, từ A1 đến C1/C2.</div>
+    <div class="ex-list"></div>
+  `;
+  renderExerciseList(container.querySelector('.ex-list'), list);
+}
+
+function buildCultureSection(container, culture){
+  container.innerHTML = `
+    <div class="section-title"><span class="cn">05</span> Văn hóa · 文化小知識</div>
+    <div class="culture-box">
+      <div class="culture-icon">${culture.icon}</div>
+      <h3>${culture.title}</h3>
+      <div class="lang-block" style="background:#faf6ea;border-left:4px solid var(--seal);padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:12px;"><span class="cn">${culture.cn}</span></div>
+      <div class="lang-block" style="background:#f2f7f2;border-left:4px solid var(--teal);padding:10px 14px;border-radius:0 6px 6px 0;"><b>🇻🇳 Tiếng Việt:</b> ${culture.vi}</div>
+      <div class="lang-block" style="background:#f7f2f9;border-left:4px solid var(--lav);padding:10px 14px;border-radius:0 6px 6px 0;margin-top:8px;"><b>🇮🇩 Bahasa Indonesia:</b> ${culture.id}</div>
+      <div class="video-links">
+        ${culture.videos.map(v=>`<a href="${v.url}" target="_blank" rel="noopener"><span class="ico">▶️</span> ${v.label}</a>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   PAGE ASSEMBLY
+   ========================================================= */
+function buildLesson(lessonKey, data){
+  const subnav = document.getElementById('subnav-'+lessonKey);
+  const sectionsWrap = document.getElementById('sections-'+lessonKey);
+  sectionsWrap.innerHTML='';
+  subnav.innerHTML='';
+
+  sectionDefs.forEach((sd,i)=>{
+    const btn = document.createElement('button');
+    btn.innerHTML = `<span class="num">${sd.num}</span>${sd.label}`;
+    btn.className = i===0?'active':'';
+    btn.addEventListener('click',()=>{
+      [...subnav.children].forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      [...sectionsWrap.children].forEach(p=>p.classList.remove('active'));
+      sectionsWrap.children[i].classList.add('active');
+    });
+    subnav.appendChild(btn);
+
+    const panel = document.createElement('div');
+    panel.className = 'section-panel'+(i===0?' active':'');
+    sectionsWrap.appendChild(panel);
+
+    if(sd.key==='vocab') buildVocabSection(panel, data.vocab, data.vocabEx);
+    if(sd.key==='grammar') buildGrammarSection(panel, data.grammar, data.grammarEx);
+    if(sd.key==='dialogue') buildDialogueSection(panel, data.dialogue, data.readingQ);
+    if(sd.key==='combined') buildCombinedSection(panel, data.combined);
+    if(sd.key==='culture') buildCultureSection(panel, data.culture);
+  });
+}
+
+buildLesson('l9', {vocab:vocab9, vocabEx:vocabEx9, grammar:grammar9, grammarEx:grammarEx9, dialogue:dialogue9, readingQ:readingQ9, combined:combined9, culture:culture9});
+buildLesson('l10', {vocab:vocab10, vocabEx:vocabEx10, grammar:grammar10, grammarEx:grammarEx10, dialogue:dialogue10, readingQ:readingQ10, combined:combined10, culture:culture10});
+
+/* lesson top-tabs */
+document.querySelectorAll('.lesson-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.lesson-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.lesson-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById(tab.dataset.lesson).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
